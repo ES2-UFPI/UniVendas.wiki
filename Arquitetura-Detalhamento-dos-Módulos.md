@@ -34,9 +34,11 @@ erDiagram
     PERFIS ||--o| VENDEDORES : "pode ter"
     VENDEDORES ||--o{ ITENS_CATALOGO : oferece
     VENDEDORES ||--o{ CONTATOS : possui
-    VENDEDORES ||--|| PRESENCA : "tem status"
+    VENDEDORES ||--o| PRESENCA : "ambulante tem status"
     VENDEDORES ||--o{ HORARIOS_FUNCIONAMENTO : "quiosque tem"
+    VENDEDORES ||--o{ POSTS_FORUM : "prestador publica"
     CATEGORIAS ||--o{ ITENS_CATALOGO : classifica
+    CATEGORIAS ||--o{ POSTS_FORUM : classifica
     CATEGORIAS ||--o{ CATEGORIAS : "subcategoria de"
     PERFIS ||--o{ AVALIACOES : escreve
     VENDEDORES ||--o{ AVALIACOES : recebe
@@ -56,6 +58,10 @@ erDiagram
         text nome_exibicao
         text descricao
         text foto_url
+        text endereco "só quiosque"
+        geography posicao_fixa "só quiosque"
+        bool atende_presencialmente "só prestador"
+        geography ponto_atendimento "só prestador"
     }
     ITENS_CATALOGO {
         uuid id PK
@@ -78,7 +84,7 @@ erDiagram
         text valor
     }
     PRESENCA {
-        uuid vendedor_id PK
+        uuid vendedor_id PK "só ambulante"
         bool ativo
         geography posicao
         text referencia "ex.: em frente ao CCN"
@@ -87,10 +93,18 @@ erDiagram
     }
     HORARIOS_FUNCIONAMENTO {
         uuid id PK
-        uuid vendedor_id FK
+        uuid vendedor_id FK "só quiosque"
         int dia_semana
         time abre
         time fecha
+    }
+    POSTS_FORUM {
+        uuid id PK
+        uuid vendedor_id FK "só prestador"
+        int categoria_id FK
+        text titulo
+        text conteudo
+        timestamptz criado_em
     }
     AVALIACOES {
         uuid id PK
