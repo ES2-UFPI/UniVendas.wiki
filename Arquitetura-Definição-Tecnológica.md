@@ -1,7 +1,3 @@
-[[Home]] · [[Visão Geral|Arquitetura Visão Geral]] · [[Detalhamento dos Módulos|Arquitetura Detalhamento dos Módulos]] · [[Diagrama de Implantação|Arquitetura Diagrama de Implantação]] · **Definição Tecnológica**
-
----
-
 ## 4. Definição tecnológica
 
 | Camada | Tecnologia | Motivação | Alternativas consideradas |
