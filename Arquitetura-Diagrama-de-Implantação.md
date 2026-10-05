@@ -89,6 +89,3 @@ flowchart LR
 | Contato direto sem chat interno | RF / escopo | Links `wa.me`/`tel:` abertos no próprio aparelho |
 | Escalar para outras universidades | RNF escalabilidade | Backend gerenciado escala sem mudar a arquitetura; domínios permitidos configuráveis |
 
----
-
-← [[Detalhamento dos Módulos|Arquitetura Detalhamento dos Módulos]] · [[Definição Tecnológica|Arquitetura Definição Tecnológica]] →
