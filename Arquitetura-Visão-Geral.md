@@ -1,7 +1,3 @@
-[[Home]] · **Visão Geral** · [[Detalhamento dos Módulos|Arquitetura Detalhamento dos Módulos]] · [[Diagrama de Implantação|Arquitetura Diagrama de Implantação]] · [[Definição Tecnológica|Arquitetura Definição Tecnológica]]
-
----
-
 ## 1. Visão geral
 
 ### 1.1 Padrão arquitetural adotado
