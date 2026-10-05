@@ -1,0 +1,94 @@
+[[Home]] · [[Visão Geral|Arquitetura Visão Geral]] · [[Detalhamento dos Módulos|Arquitetura Detalhamento dos Módulos]] · **Diagrama de Implantação** · [[Definição Tecnológica|Arquitetura Definição Tecnológica]]
+
+---
+
+## 3. Diagrama de implantação
+
+```mermaid
+flowchart LR
+    subgraph CEL["«device» Smartphone do usuário<br/>Android (Chrome) / iOS (Safari)"]
+        PWAM["«artifact»<br/>PWA Univendas<br/>(HTML/JS/CSS + service worker + manifest)<br/>instalado na tela inicial"]
+        GPSD["«device» GPS"]
+    end
+
+    subgraph PC["«device» Navegador desktop"]
+        PWAD["«artifact»<br/>PWA Univendas<br/>(demonstração e moderação)"]
+    end
+
+    subgraph HOST["«execution environment»<br/>Hospedagem estática (Netlify · CDN · HTTPS)"]
+        STATIC["build do Vite<br/>index.html · bundles JS/CSS · manifest · sw.js"]
+    end
+
+    subgraph SUPA["«node» Supabase Cloud — região sa-east-1 (São Paulo)"]
+        GW["API Gateway (Kong)<br/>valida JWT / anon key"]
+        REST["PostgREST<br/>API REST automática"]
+        AUTHN["Auth (GoTrue)"]
+        RTN["Realtime (Elixir)"]
+        STOR["Storage<br/>(fotos de produtos)"]
+        EDGE["Edge Functions<br/>(Deno)"]
+        subgraph DBN["«execution environment» PostgreSQL 15"]
+            TAB[("tabelas + RLS")]
+            GIS["extensão PostGIS"]
+            CRON["extensão pg_cron<br/>(expira status)"]
+        end
+    end
+
+    subgraph EXT["Sistemas externos"]
+        OSM["Servidor de tiles<br/>OpenStreetMap"]
+        SMTP["Servidor SMTP<br/>(e-mail de confirmação)"]
+        WA["App WhatsApp / discador<br/>(no próprio celular)"]
+    end
+
+    subgraph CI["«node» GitHub"]
+        REPO["Repositório + Actions<br/>(lint, testes, build Vite)"]
+    end
+
+    GPSD --- PWAM
+    CEL -- "HTTPS · baixa e atualiza o PWA" --> STATIC
+    PC -- "HTTPS · baixa e atualiza o PWA" --> STATIC
+    PWAM -- "HTTPS 443 · REST/JSON" --> GW
+    PWAM -- "WSS 443 · Realtime" --> GW
+    PWAM -- "HTTPS · tiles PNG" --> OSM
+    PWAM -- "link wa.me / tel:" --> WA
+    PWAD -- "HTTPS / WSS" --> GW
+    GW --> REST
+    GW --> AUTHN
+    GW --> RTN
+    GW --> STOR
+    GW --> EDGE
+    REST --> TAB
+    RTN -- "replicação lógica" --> TAB
+    AUTHN --> TAB
+    EDGE --> TAB
+    AUTHN -- "SMTP" --> SMTP
+    REPO -- "deploy" --> STATIC
+```
+
+### 3.1 Descrição
+
+- **Smartphone do usuário:** o usuário acessa a URL do Univendas no navegador (Chrome ou Safari) e pode instalar o PWA na tela inicial. O navegador baixa os arquivos estáticos uma vez e o *service worker* os guarda em cache, de modo que as próximas aberturas são rápidas. O PWA contém **todas as camadas do cliente** (apresentação, domínio e dados). Usa o GPS do aparelho, por meio da API de Geolocalização do navegador, somente quando o vendedor liga o status.
+- **Navegador desktop:** roda o mesmo código, sem instalação. Serve para demonstrações e, no incremento 2, para o painel de moderação.
+- **Hospedagem estática (Netlify):** serve o resultado do `vite build` (HTML, JS, CSS, manifest e service worker) por HTTPS, através de uma CDN. O HTTPS é obrigatório, porque o navegador só libera geolocalização e service worker em contexto seguro.
+- **Supabase Cloud:** concentra todo o backend. O **API Gateway** recebe todas as requisições e valida o token JWT do usuário. O **PostgREST** responde às consultas REST; o **Realtime** lê as mudanças do banco (replicação lógica) e as envia por WebSocket aos clientes inscritos; o **Auth** cuida de cadastro/login e envia e-mails pelo SMTP; o **Storage** guarda as fotos; as **Edge Functions** executam lógica pontual. O **PostgreSQL** guarda os dados e aplica as políticas **RLS**, além de rodar o **pg_cron**, que desliga status vencidos.
+- **Sistemas externos:** o OpenStreetMap fornece as imagens do mapa; o WhatsApp/discador é aberto no próprio celular por link `wa.me`/`tel:` (o app não intermedeia a conversa).
+- **GitHub:** guarda o código e roda o GitHub Actions (lint, testes e build). A cada alteração na branch principal, o Netlify publica a nova versão do PWA, e os usuários passam a recebê-la no próximo acesso.
+
+### 3.2 Como a implantação atende aos requisitos
+
+| Requisito | Tipo | Como a implantação atende |
+|---|---|---|
+| Vendedor ativo aparece para todos em poucos segundos | RNF desempenho / RF | Supabase Realtime envia o evento por WebSocket (sem polling); região São Paulo reduz latência |
+| App abre rápido mesmo com internet instável | RNF desempenho | Service worker mantém em cache os arquivos do app; CDN do Netlify entrega os arquivos estáticos |
+| Só comunidade UFPI usa o app | RNF segurança | Auth com confirmação de e-mail + Auth Hook de domínio; JWT validado no gateway |
+| Vendedor só altera seus próprios dados | RNF segurança | Políticas RLS no PostgreSQL — valem mesmo que o código do navegador seja modificado |
+| Localização do vendedor não fica exposta | RNF privacidade | Posição gravada só com status ativo; apagada ao desativar; `pg_cron` expira status esquecidos; o navegador pede permissão ao usuário |
+| Rodar em Android, iOS e desktop | RNF portabilidade | Um único código web roda em qualquer navegador moderno e pode ser instalado como PWA |
+| Fácil de acessar no campus | RNF usabilidade | Sem loja de apps: acesso por link ou QR code, sem instalar APK |
+| Custo zero no MVP | Restrição do projeto | Planos gratuitos do Supabase, Netlify e OpenStreetMap |
+| Mapa do campus com pontos dos vendedores | RF | `react-leaflet` + tiles OSM + coordenadas guardadas com PostGIS |
+| Contato direto sem chat interno | RF / escopo | Links `wa.me`/`tel:` abertos no próprio aparelho |
+| Escalar para outras universidades | RNF escalabilidade | Backend gerenciado escala sem mudar a arquitetura; domínios permitidos configuráveis |
+
+---
+
+← [[Detalhamento dos Módulos|Arquitetura Detalhamento dos Módulos]] · [[Definição Tecnológica|Arquitetura Definição Tecnológica]] →
