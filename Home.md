@@ -2,9 +2,9 @@
 
 ## Equipe
 
-- Maria Eduarda Farias Gomes
-- Antonio Inácio da Silva Neto
-- João Marcelo Barros Cardoso Ventura
+- [Maria Eduarda Farias Gomes](https://github.com/DudaGomes)
+- [Antonio Inácio da Silva Neto](https://github.com/antonioinaciodev)
+- [João Marcelo Barros Cardoso Ventura](https://github.com/joaozin3661)
 
 ## Documentação da arquitetura
 
