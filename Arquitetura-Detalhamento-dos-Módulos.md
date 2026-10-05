@@ -552,6 +552,3 @@ classDiagram
 | **Repository** | Arquitetural | Todos os módulos | Isolar o domínio do Supabase e facilitar testes |
 | **MVVM** | Arquitetural | Camada de apresentação | Separar tela (componente React) do estado/lógica de tela (hook `useXxxViewModel`) |
 
----
-
-← [[Visão Geral|Arquitetura Visão Geral]] · [[Diagrama de Implantação|Arquitetura Diagrama de Implantação]] →
