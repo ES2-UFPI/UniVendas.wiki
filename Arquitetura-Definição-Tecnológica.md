@@ -30,6 +30,3 @@
 - **Sem GPS em segundo plano:** não é necessário, pois a posição só é capturada no momento em que o vendedor liga o toggle.
 - **Tiles do OpenStreetMap:** o servidor público tem política de uso justo e é adequado ao MVP; numa expansão para várias universidades, o provedor de tiles deve ser trocado (os dados do mapa continuam OpenStreetMap).
 
----
-
-← [[Diagrama de Implantação|Arquitetura Diagrama de Implantação]] · [[Home]] →
