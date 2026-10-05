@@ -117,6 +117,3 @@ flowchart TB
 | **WhatsApp** (sistema externo) | Canal de negociação, acessado por link `wa.me` | Contato |
 | **Servidor SMTP** (sistema externo) | E-mail de confirmação do cadastro, enviado pelo Supabase Auth | Autenticação |
 
----
-
-← [[Home]] · [[Detalhamento dos Módulos|Arquitetura Detalhamento dos Módulos]] →
