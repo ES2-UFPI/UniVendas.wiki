@@ -1,7 +1,3 @@
-[[Home]] · [[Visão Geral|Arquitetura Visão Geral]] · [[Detalhamento dos Módulos|Arquitetura Detalhamento dos Módulos]] · **Diagrama de Implantação** · [[Definição Tecnológica|Arquitetura Definição Tecnológica]]
-
----
-
 ## 3. Diagrama de implantação
 
 ```mermaid
