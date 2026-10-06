@@ -4,7 +4,7 @@ Material básico para a equipe começar a desenvolver com as tecnologias do UniV
 
 ## Vídeo-aulas
 
-Os três vídeos estão numa pasta do Google Drive: **[abrir a pasta de vídeos](https://drive.google.com/COLE-AQUI-O-LINK-DA-PASTA-DO-DRIVE)**.
+Os três vídeos estão numa pasta do Google Drive: **[abrir a pasta de vídeos](https://drive.google.com/drive/folders/197tYvc4PsmeOd6x1SyHlYD0s_R_AQzDM?usp=sharing)**.
 
 - **Vídeo 1: ambiente, React, Zustand e Vitest** (Maria Eduarda Farias Gomes). Cobre as seções 1 a 4.
 - **Vídeo 2: Supabase, banco de dados, login e tempo real** (Antonio Inácio da Silva Neto). Cobre a seção 6.
