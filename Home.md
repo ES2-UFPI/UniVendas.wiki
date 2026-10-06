@@ -14,6 +14,7 @@
 | [Detalhamento dos Módulos](Arquitetura-Detalhamento-dos-Módulos) | Funcionalidades de cada módulo, diagramas de classe e de sequência e padrões de projeto |
 | [Diagrama de Implantação](Arquitetura-Diagrama-de-Implantação) | Diagrama de implantação, descrição textual e como ele atende aos requisitos |
 | [Definição Tecnológica](Arquitetura-Definição-Tecnológica) | Tecnologias adotadas, motivações, alternativas consideradas e limitações |
+| [Tutoriais](Tutoriais) | Tutoriais das tecnologias adotadas, com vídeo-aulas |
 
 ## Resumo da arquitetura
 
