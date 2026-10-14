@@ -14,11 +14,19 @@
 | [Detalhamento dos Módulos](Arquitetura-Detalhamento-dos-Módulos) | Funcionalidades de cada módulo, diagramas de classe e de sequência e padrões de projeto |
 | [Diagrama de Implantação](Arquitetura-Diagrama-de-Implantação) | Diagrama de implantação, descrição textual e como ele atende aos requisitos |
 | [Definição Tecnológica](Arquitetura-Definição-Tecnológica) | Tecnologias adotadas, motivações, alternativas consideradas e limitações |
+| [Regras de Negócio](Regras-de-Negócio) | Regras que o MVP precisa cumprir e onde cada uma é garantida |
 | [Tutoriais](Tutoriais) | Tutoriais das tecnologias adotadas, com vídeo-aulas |
+
+## Backlog e sprints
+
+| Página | O que você encontra |
+|---|---|
+| [Product Backlog](Product-Backlog) | Itens do produto em ordem de prioridade, com critérios de aceitação e estimativas |
+| [Sprint 1: planejamento](Sprint-1-Planejamento) | Meta, itens selecionados, atividades e estimativas da Sprint 1 (15/10 a 22/10/2026) |
 
 ## Resumo da arquitetura
 
 - **Arquitetura:** camadas no cliente (Apresentação/MVVM → Domínio ← Dados), organizadas por módulo de funcionalidade, sobre um backend gerenciado (Supabase). A adaptação principal é que **as regras de servidor ficam no próprio banco** (RLS, triggers, pg_cron), em vez de numa API própria.
 - **Módulos do MVP:** Core, Autenticação, Vendedores (ambulante), Presença em Tempo Real, Mapa, Busca e Contato. **Incremento 2:** quiosque, prestador, Fórum e Moderação.
-- **Padrões de projeto:** Singleton, Factory Method, Observer e Strategy (+ Repository e MVVM).
-- **Stack:** React + TypeScript (Vite) como PWA · hooks (MVVM) + Zustand · Supabase (PostgreSQL + PostGIS + Realtime + Auth + Storage) · Leaflet/react-leaflet + OpenStreetMap · Netlify · GitHub Actions.
+- **Padrões de projeto:** Singleton, Observer e Strategy (GoF), além de Simple Factory, Repository e MVVM.
+- **Stack:** React + TypeScript (Vite) como PWA · hooks (MVVM) + Zustand · Supabase (PostgreSQL + Realtime + Auth + Storage) · Tailwind CSS · Leaflet/react-leaflet + OpenStreetMap · Netlify · GitHub Actions.
