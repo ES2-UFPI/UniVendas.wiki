@@ -2,9 +2,10 @@
 
 O backlog está em ordem de prioridade. A ordem segue o valor para o usuário, respeitando as dependências: não há presença sem perfil de vendedor, nem perfil sem conta. O objetivo central do MVP é **o vendedor ficar ativo no campus, o estudante encontrá-lo no mapa e chamá-lo no WhatsApp**.
 
-- **Quadro:** [GitHub Project UniVendas](https://github.com/orgs/ES2-UFPI/projects/132). Cada história abaixo tem uma issue com o mesmo ID no título (ex.: US03 - Criar perfil de vendedor ambulante).
+- **Quadro:** [GitHub Project UniVendas](https://github.com/orgs/ES2-UFPI/projects/132). Cada história abaixo tem uma issue com o mesmo ID no título (ex.: `US03 - Criar perfil de vendedor ambulante`). As tarefas de uma sprint são sub-issues da história.
 - **Regras citadas:** ver [Regras de Negócio](Regras-de-Negócio)
 - **Pontos:** estimativa de esforço em escala de Fibonacci (1, 2, 3, 5, 8, 13), revista pela equipe no Planning Poker de cada sprint.
+- **Prioridade no quadro (campo Priority):** P0 = posições 1 a 7, P1 = 8 a 12, P2 = 13 a 17.
 
 ### Histórias do MVP
 
