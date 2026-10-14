@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Período** | 15/10/2026 a 22/10/2026 (1 semana) |
-| **Líder da sprint** | _a definir_ |
-| **Equipe** | [Maria Eduarda](https://github.com/DudaGomes), [Antonio](https://github.com/antonioinaciodev), [João Marcelo](https://github.com/joaozin3661) |
+| **Líder da sprint** | [Antonio Inácio](https://github.com/antonioinaciodev) |
+| **Equipe** | [Maria Eduarda](https://github.com/DudaGomes), [Antonio Inácio](https://github.com/antonioinaciodev), [João Marcelo](https://github.com/joaozin3661) |
 | **Capacidade** | Cerca de 1h30 por pessoa por dia útil, em 6 dias úteis: aproximadamente 27 horas da equipe |
 | **Quadro** | _link do GitHub Project (a criar)_ |
 | **Backlog** | [Product Backlog](Product-Backlog) |
