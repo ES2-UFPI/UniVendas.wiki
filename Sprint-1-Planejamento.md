@@ -1,11 +1,5 @@
 ## Planejamento das sprints
 
-### Histórico de revisões deste documento
-
-| Data | Versão | Descrição | Autor |
-|---|---|---|---|
-| 14/10/2026 | 1.0 | Criação do planejamento da Sprint 1 | Antonio |
-
 ### Visão geral
 
 As histórias do [Product Backlog](Product-Backlog) são distribuídas em sprints de uma semana, seguindo a ordem de prioridade. A Sprint 1 permite criar conta, entrar e virar vendedor. A Sprint 2 coloca o vendedor no mapa, que é o objetivo central do app.
