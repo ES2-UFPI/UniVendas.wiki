@@ -22,7 +22,7 @@ As histórias US08 a US17 ainda não têm sprint.
 | Duração | 1 semana |
 | Líder da sprint | [Antonio Inácio](https://github.com/antonioinaciodev) |
 | Total de pontos planejados | 9 |
-| Quadro | [GitHub Project UniVendas](LINK_DO_QUADRO) |
+| Quadro | [GitHub Project UniVendas](https://github.com/orgs/ES2-UFPI/projects/132) |
 
 ### Meta da sprint
 
@@ -30,6 +30,8 @@ Ao fim da sprint, o UniVendas está publicado e qualquer pessoa consegue **criar
 
 ### Equipe
 
+| Membro |
+|---|
 | [Maria Eduarda](https://github.com/DudaGomes) |
 | [Antonio Inácio](https://github.com/antonioinaciodev) |
 | [João Marcelo](https://github.com/joaozin3661) |
@@ -38,9 +40,9 @@ Ao fim da sprint, o UniVendas está publicado e qualquer pessoa consegue **criar
 
 | História de usuário | Atividades planejadas na sprint | Pontos | Responsável(is) |
 |---|---|---:|---|
-| Criar conta com e-mail e senha [#5](https://github.com/ES2-UFPI/UniVendas/issues/5) | Criar a tabela `perfis` e o trigger que cria o perfil quando alguém se cadastra; criar o repositório de autenticação com o cadastro; validar e-mail e senha; criar a tela de cadastro. | 2 | _a definir_ |
-| Entrar e sair da conta [#6](https://github.com/ES2-UFPI/UniVendas/issues/6) | Implementar entrar e sair no repositório de autenticação; criar a tela de login e o botão de sair; manter a sessão ao reabrir o app; bloquear as telas internas para quem não está logado. | 2 | _a definir_ |
-| Criar perfil de vendedor ambulante [#7](https://github.com/ES2-UFPI/UniVendas/issues/7) | Criar as tabelas `vendedores` e `contatos`, com as regras de acesso; criar o envio da foto, com compressão no celular; validar nome, contato e telefone (55 + DDD); criar a tela "Quero vender". | 5 | _a definir_ |
+| US01 - Criar conta com e-mail e senha [#5](https://github.com/ES2-UFPI/UniVendas/issues/5) | Criar a tabela `perfis` e o trigger que cria o perfil quando alguém se cadastra; criar o repositório de autenticação com o cadastro; validar e-mail e senha; criar a tela de cadastro. | 2 | _a definir_ |
+| US02 - Entrar e sair da conta [#6](https://github.com/ES2-UFPI/UniVendas/issues/6) | Implementar entrar e sair no repositório de autenticação; criar a tela de login e o botão de sair; manter a sessão ao reabrir o app; bloquear as telas internas para quem não está logado. | 2 | _a definir_ |
+| US03 - Criar perfil de vendedor ambulante [#7](https://github.com/ES2-UFPI/UniVendas/issues/7) | Criar as tabelas `vendedores` e `contatos`, com as regras de acesso; criar o envio da foto, com compressão no celular; validar nome, contato e telefone (55 + DDD); criar a tela "Quero vender". | 5 | _a definir_ |
 
 Os pontos foram estimados pela equipe com Planning Poker, na escala 1, 2, 3, 5, 8 e 13.
 
