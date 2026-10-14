@@ -26,7 +26,7 @@ As histórias US08 a US17 ainda não têm sprint.
 | Data de início | 15/10/2026 |
 | Data de término | 22/10/2026 |
 | Duração | 1 semana |
-| Líder da sprint | _a definir_ |
+| Líder da sprint | [Antonio Inácio](https://github.com/antonioinaciodev) |
 | Total de pontos planejados | 9 |
 | Quadro | [GitHub Project UniVendas](LINK_DO_QUADRO) |
 
@@ -34,14 +34,11 @@ As histórias US08 a US17 ainda não têm sprint.
 
 Ao fim da sprint, o UniVendas está publicado e qualquer pessoa consegue **criar uma conta, entrar e se tornar vendedora**, cadastrando nome, descrição, foto e contato.
 
-### Papéis
+### Equipe
 
-| Papel | Nome |
-|---|---|
-| Scrum Master / Líder da sprint | _a definir_ |
-| Desenvolvedora | [Maria Eduarda](https://github.com/DudaGomes) |
-| Desenvolvedor | [Antonio](https://github.com/antonioinaciodev) |
-| Desenvolvedor | [João Marcelo](https://github.com/joaozin3661) |
+| [Maria Eduarda](https://github.com/DudaGomes) |
+| [Antonio Inácio](https://github.com/antonioinaciodev) |
+| [João Marcelo](https://github.com/joaozin3661) |
 
 ### Planejamento da Sprint 1
 
