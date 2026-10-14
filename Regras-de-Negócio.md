@@ -1,6 +1,6 @@
 ## Regras de negócio
 
-Esta página reúne as regras que o MVP precisa cumprir, decididas pela equipe em 13/10/2026. Onde a coluna diz **servidor**, a regra é garantida no banco (RLS, função ou trigger), porque o código do navegador pode ser alterado. Onde diz **app**, a regra é só de interface.
+Esta página reúne as regras que o MVP precisa cumprir, decididas pela equipe. Onde a coluna diz **servidor**, a regra é garantida no banco (RLS, função ou trigger), porque o código do navegador pode ser alterado. Onde diz **app**, a regra é só de interface.
 
 ### Conta e acesso
 
