@@ -2,11 +2,11 @@
 
 ### Visão geral
 
-O período tem **duas sprints** de uma semana. As histórias do [Product Backlog](Product-Backlog) seguem a ordem de prioridade, com as funções centrais primeiro. A Sprint 1 já coloca o vendedor no mapa e o estudante consegue vê-lo. A Sprint 2 completa o contato pelo WhatsApp, a posição em tempo real e os itens à venda.
+O período tem **duas sprints**. As histórias do [Product Backlog](Product-Backlog) seguem a ordem de prioridade, com as funções centrais primeiro. A Sprint 1 já coloca o vendedor no mapa e o estudante consegue vê-lo. A Sprint 2 completa o contato pelo WhatsApp, a posição em tempo real e os itens à venda.
 
 | Sprint | Período | Histórias |
 |---|---|---|
-| 1 | 15/10 a 22/10 | US04, US06, US03, US01, US02 |
+| 1 | 15/10 a 27/10 | US04, US06, US03, US01, US02 |
 | 2 | a definir | US07, US08, US05, US10, US09 |
 
 As histórias US11 a US17 ficam para depois do período.
@@ -18,8 +18,8 @@ As histórias US11 a US17 ficam para depois do período.
 | Descrição | Valor |
 |---|---|
 | Data de início | 15/10/2026 |
-| Data de término | 22/10/2026 |
-| Duração | 1 semana |
+| Data de término | 27/10/2026 |
+| Duração | 1 semanae e meio |
 | Líder da sprint | [Antonio Inácio](https://github.com/antonioinaciodev) |
 | Total de pontos planejados | 19 |
 | Quadro | [GitHub Project UniVendas](https://github.com/orgs/ES2-UFPI/projects/132) |
