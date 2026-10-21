@@ -19,7 +19,7 @@ As histórias US11 a US17 ficam para depois do período.
 |---|---|
 | Data de início | 15/10/2026 |
 | Data de término | 27/10/2026 |
-| Duração | 1 semanae e meio |
+| Duração | 1 semana e meio |
 | Líder da sprint | [Antonio Inácio](https://github.com/antonioinaciodev) |
 | Total de pontos planejados | 19 |
 | Quadro | [GitHub Project UniVendas](https://github.com/orgs/ES2-UFPI/projects/132) |
