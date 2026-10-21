@@ -9,3 +9,4 @@
 - [[Product Backlog|Product Backlog]]
 - [[Sprint 1 (planejamento)|Sprint 1 Planejamento]]
 - [[Tutoriais|Tutoriais]]
+- [[Definition of Done|Definition of Done]]
