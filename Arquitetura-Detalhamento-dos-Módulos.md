@@ -357,7 +357,7 @@ Itens esgotados continuam aparecendo no perfil e na busca, riscados (RN09).
 
 **Funcionalidades:** botão "Estou no campus" (ligado ou desligado); acompanhamento da localização real do vendedor enquanto o app está aberto; escolha opcional de um ponto fixo no mapa; campo de referência ("em frente ao RU"); desligamento automático quando o vendedor sai do campus ou fica sem sinal; propagação em tempo real.
 
-**Regras no servidor.** As regras de presença ficam numa função SQL, `registrar_presenca(lat_real, lng_real, lat_ponto, lng_ponto, referencia)`, chamada com `supabase.rpc(...)`. Ela identifica o vendedor pela sessão (`auth.uid()`), verifica se a localização real está no perímetro do campus, grava a posição exibida (o ponto escolhido, se houver, ou a localização real) e atualiza `ultimo_sinal_em` com `now()`. Se a localização real estiver fora do campus, a função apaga a presença e devolve `fora_do_campus`. Um job do `pg_cron` roda a cada 5 minutos e apaga as presenças sem sinal há mais de 30 minutos. O app nunca escreve diretamente na tabela `presenca`.
+**Regras no servidor.** As regras de presença ficam numa função SQL, `registrar_presenca(lat_real, lng_real, lat_ponto, lng_ponto, referencia)`, chamada com `supabase.rpc(...)`. Ela identifica o vendedor pela sessão (`auth.uid()`), verifica se a localização real está no perímetro do campus, grava a posição exibida (o ponto escolhido, se houver, ou a localização real) e atualiza `ultimo_sinal_em` com `now()`. A função devolve um texto com o resultado: `ok` quando grava a presença; `fora_do_campus` quando a localização real está fora do campus (nesse caso ela também apaga a presença); e `ponto_fora_do_campus` quando o ponto escolhido no mapa está fora do campus (nada é gravado). O `SupabasePresencaRepository` traduz esses textos para o enum `ResultadoRegistro` (`ok` vira `ATIVO`), para que o resto do app não dependa dos nomes usados no banco. Se quem chama não for vendedor, ou se as coordenadas forem inválidas, a função gera um erro em vez de devolver um resultado. Um job do `pg_cron` roda a cada 5 minutos e apaga as presenças sem sinal há mais de 30 minutos. O app nunca escreve diretamente na tabela `presenca`.
 
 **Por que existe o limite sem sinal.** Um PWA não consegue ler o GPS com o app fechado ou com a tela bloqueada. Sem o limite, um vendedor que fechasse o app continuaria no mapa indefinidamente. Ao reabrir o app dentro do campus, ele volta a enviar sinal e reaparece sozinho.
 
@@ -396,6 +396,7 @@ classDiagram
         <<enumeration>>
         ATIVO
         FORA_DO_CAMPUS
+        PONTO_FORA_DO_CAMPUS
     }
     class PresencaRepository {
         <<interface>>
@@ -458,10 +459,14 @@ sequenceDiagram
             SB-->>REPO: fora_do_campus (presença apagada)
             REPO-->>VM: FORA_DO_CAMPUS
             VM-->>UI: toggle desligado + "você está fora do campus"
+        else ponto escolhido fora do campus
+            SB-->>REPO: ponto_fora_do_campus (nada é gravado)
+            REPO-->>VM: PONTO_FORA_DO_CAMPUS
+            VM-->>UI: "escolha um ponto dentro do campus"
         else dentro do perímetro
             Note over SB: grava a posição e ultimo_sinal_em = now()
-            SB-->>REPO: ativo
-            REPO-->>VM: ATIVO
+            SB-->>REPO: ok
+            REPO-->>VM: ATIVO (traduz ok)
             VM-->>UI: setState → toggle verde
             SB-)RT: evento postgres_changes em presenca
             RT-)MVM: aviso via WebSocket
