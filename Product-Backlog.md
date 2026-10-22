@@ -4,18 +4,18 @@ O backlog está em ordem de prioridade, pelo valor para o usuário. O centro do 
 
 - **Quadro:** [GitHub Project UniVendas](https://github.com/orgs/ES2-UFPI/projects/132). Cada história abaixo tem uma issue com o mesmo ID no título (ex.: `US03 - Criar perfil de vendedor ambulante`). As tarefas de uma sprint são sub-issues da história.
 - **Regras citadas:** ver [Regras de Negócio](Regras-de-Negócio)
-- **Pontos:** estimativa de esforço em escala de Fibonacci (1, 2, 3, 5, 8, 13), revista pela equipe no Planning Poker de cada sprint.
+- **Pontos:** estimativa de esforço em escala de Fibonacci (1, 2, 3, 5, 8, 13), revista pela equipe no Planning Poker de cada sprint. Quando a história é quebrada em atividades (sub-issues), cada atividade recebe pontos e a história passa a valer a soma deles; por isso as histórias da Sprint 1 mudaram de valor. As demais mantêm a estimativa inicial até ganharem atividades.
 - **Prioridade no quadro (campo Priority):** P0 = Sprint 1 (posições 1 a 5), P1 = Sprint 2 (6 a 10), P2 = fora das 2 sprints (11 a 17).
 
 ### Histórias
 
 | Prioridade | ID | História | Critérios de aceitação | Pontos | Sprint |
 |---|---|---|---|---|---|
-| 1 | US04 | Como ambulante, quero ligar "Estou no campus" para aparecer no mapa. | Exige permissão de localização (RN12); recusa fora do perímetro do campus (RN15); marcador na posição atual do vendedor; referência opcional (RN18) | 5 | 1 |
-| 2 | US06 | Como estudante, quero ver no mapa do campus quem está vendendo agora. | Mapa centrado no campus; marcadores aparecem e somem sem recarregar a página; tocar no marcador mostra o nome e a referência | 5 | 1 |
-| 3 | US03 | Como pessoa que vende no campus, quero criar meu perfil de vendedor ambulante. | Nome de exibição e um contato obrigatórios; foto opcional de até 2 MB; um perfil por conta (RN02, RN06, RN10, RN21) | 5 | 1 |
-| 4 | US01 | Como estudante, quero criar uma conta com e-mail e senha para usar o app. | E-mail válido e senha com 6 ou mais caracteres; conta criada já entra no app (RN01) | 2 | 1 |
-| 5 | US02 | Como usuário, quero entrar e sair da minha conta. | A sessão continua ao reabrir o app; mensagem clara para senha errada (RN04) | 2 | 1 |
+| 1 | US04 | Como ambulante, quero ligar "Estou no campus" para aparecer no mapa. | Exige permissão de localização (RN12); recusa fora do perímetro do campus (RN15); marcador na posição atual do vendedor; referência opcional (RN18) | 8 | 1 |
+| 2 | US06 | Como estudante, quero ver no mapa do campus quem está vendendo agora. | Mapa centrado no campus; marcadores aparecem e somem sem recarregar a página; tocar no marcador mostra o nome e a referência | 6 | 1 |
+| 3 | US03 | Como pessoa que vende no campus, quero criar meu perfil de vendedor ambulante. | Nome de exibição e um contato obrigatórios; foto opcional de até 2 MB; um perfil por conta (RN02, RN06, RN10, RN21) | 11 | 1 |
+| 4 | US01 | Como estudante, quero criar uma conta com e-mail e senha para usar o app. | E-mail válido e senha com 6 ou mais caracteres; conta criada já entra no app (RN01) | 7 | 1 |
+| 5 | US02 | Como usuário, quero entrar e sair da minha conta. | A sessão continua ao reabrir o app; mensagem clara para senha errada (RN04) | 6 | 1 |
 | 6 | US07 | Como estudante, quero chamar o vendedor no WhatsApp ou ligar para ele. | Abre o WhatsApp com mensagem pronta ou o discador; disponível no marcador do mapa (RN20) | 2 | 2 |
 | 7 | US08 | Como ambulante, quero cadastrar, editar e remover os itens que vendo. | Nome, preço, categoria folha e foto opcional; só o dono edita (RN07, RN11) | 5 | 2 |
 | 8 | US05 | Como ambulante, quero que meu marcador acompanhe minha posição ou fique num ponto escolhido, e quero desligar meu status, ou ser desligado sozinho se sair do campus ou ficar sem sinal. | Marcador segue o GPS (RN13) ou fica no ponto escolhido (RN14); desligar apaga a posição; sair do perímetro desliga; 30 min sem sinal desliga; reabrir o app no campus reativa (RN15 a RN17) | 8 | 2 |
