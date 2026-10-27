@@ -21,7 +21,7 @@ As histórias US11 a US17 ficam para depois do período.
 | Líder da sprint | [Antonio Inácio](https://github.com/antonioinaciodev) |
 | Total de pontos planejados | 38 (39 com a #99, que entrou durante a sprint) |
 | Pontos entregues | 39 de 39 (100%) |
-| Release | [v0.1.0](https://github.com/ES2-UFPI/UniVendas/releases/tag/v0.1.0) |
+| Release | [v0.1.0 - Sprint 1](https://github.com/ES2-UFPI/UniVendas/releases/tag/v0.1.0) |
 | Quadro | [GitHub Project UniVendas](https://github.com/orgs/ES2-UFPI/projects/132) |
 
 ### Meta da sprint
