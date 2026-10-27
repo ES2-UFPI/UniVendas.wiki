@@ -22,7 +22,7 @@
 | Página | O que você encontra |
 |---|---|
 | [Product Backlog](Product-Backlog) | Itens do produto em ordem de prioridade, com critérios de aceitação e estimativas |
-| [Sprint 1: planejamento](Sprint-1-Planejamento) | Meta, itens selecionados, atividades e estimativas da Sprint 1 (15/10 a 22/10/2026) |
+| [Sprint 1](Sprint-1) | Planejamento, Sprint Review, release v0.1.0 e avaliação da equipe da Sprint 1 (15/10 a 27/10/2026) |
 
 ## Resumo da arquitetura
 
