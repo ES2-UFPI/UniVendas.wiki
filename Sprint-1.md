@@ -52,7 +52,7 @@ Os pontos ficam em cada atividade (sub-issue), estimados com Planning Poker na e
 
 ### Sprint Review
 
-Realizada em 27/10/2026, em sala de aula, com o professor (Product Owner).
+27/10/2026, em sala de aula, com o Product Owner (professor).
 
 #### Planejado
 
