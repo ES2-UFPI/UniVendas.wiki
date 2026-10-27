@@ -70,7 +70,7 @@ Todas as cinco histórias foram concluídas e publicadas na release [v0.1.0](htt
 | US01 [#5](https://github.com/ES2-UFPI/UniVendas/issues/5) | sim | Criar conta com e-mail e senha, com validação na tela; a conta já entra logada. |
 | US02 [#6](https://github.com/ES2-UFPI/UniVendas/issues/6) | sim | Entrar, sair e continuar logado ao reabrir o app; as telas internas pedem login. |
 
-Burndown (pontos restantes): 38 em 15/10, 25 em 20/10, 12 em 22/10 e 0 em 26/10. A sprint foi estendida de 22/10 para 27/10. Durante a conferência de 26/10, a equipe viu que o painel do vendedor não tinha rota, o que impedia qualquer vendedor de aparecer no mapa; a correção virou a tarefa [#99](https://github.com/ES2-UFPI/UniVendas/issues/99) (1 ponto) e entrou no mesmo dia.
+Burndown (pontos restantes): 38 em 15/10, 25 em 20/10, 12 em 22/10 e 0 em 26/10. Durante a conferência de 26/10, a equipe viu que o painel do vendedor não tinha rota, o que impedia qualquer vendedor de aparecer no mapa; a correção virou a tarefa [#99](https://github.com/ES2-UFPI/UniVendas/issues/99) (1 ponto) e entrou no mesmo dia.
 
 #### Feedback do Product Owner
 
