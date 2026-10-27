@@ -48,7 +48,7 @@ Ao fim da sprint, o UniVendas está publicado, **o vendedor liga "Estou no campu
 
 Cada atividade é uma issue do tipo Task, ligada como sub-issue da sua história e marcada com o milestone Sprint 1. Também entram na sprint três tarefas de base, que preparam o projeto e não pertencem a uma história: [#64](https://github.com/ES2-UFPI/UniVendas/issues/64) Criar o projeto React + TypeScript e o padrão de branches; [#65](https://github.com/ES2-UFPI/UniVendas/issues/65) Configurar o CI e a publicação no Netlify; [#66](https://github.com/ES2-UFPI/UniVendas/issues/66) Definir a Definition of Done da equipe.
 
-Os pontos ficam em cada atividade (sub-issue), estimados com Planning Poker na escala Fibonacci (1, 2, 3, 5, 8, 13), e cada história vale a soma dos pontos das suas atividades. Assim o burndown cai a cada atividade concluída, e não só quando a história inteira termina. As tarefas de base não têm pontos, porque não entregam uma história. A estimativa inicial era por história (19 pontos) e foi refeita por atividade em 22/10/2026, por orientação do professor.
+Os pontos ficam em cada atividade (sub-issue), estimados com Planning Poker na escala Fibonacci (1, 2, 3, 5, 8, 13), e cada história vale a soma dos pontos das suas atividades. Assim o burndown cai a cada atividade concluída, e não só quando a história inteira termina. As tarefas de base não têm pontos, porque não entregam uma história.
 
 ### Sprint Review
 
