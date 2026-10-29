@@ -1,4 +1,4 @@
-## Visão geral
+# Visão geral
 
 O período tem **duas sprints**. As histórias do [Product Backlog](Product-Backlog) seguem a ordem de prioridade, com as funções centrais primeiro. A Sprint 1 já coloca o vendedor no mapa e o estudante consegue vê-lo. A Sprint 2 completa o contato pelo WhatsApp, a posição em tempo real e os itens à venda.
 
@@ -50,7 +50,7 @@ Cada atividade é uma issue do tipo Task, ligada como sub-issue da sua história
 
 Os pontos ficam em cada atividade (sub-issue), estimados com Planning Poker na escala Fibonacci (1, 2, 3, 5, 8, 13), e cada história vale a soma dos pontos das suas atividades. Assim o burndown cai a cada atividade concluída, e não só quando a história inteira termina. As tarefas de base não têm pontos, porque não entregam uma história.
 
-### Sprint Review
+# Sprint Review
 
 27/10/2026, em sala de aula, com o Product Owner (professor).
 
