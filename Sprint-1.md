@@ -54,11 +54,11 @@ Os pontos ficam em cada atividade (sub-issue), estimados com Planning Poker na e
 
 27/10/2026, em sala de aula, com o Product Owner (professor).
 
-#### Planejado
+#### O que foi planejado?
 
 As cinco histórias da tabela acima, em ordem de prioridade, somando 38 pontos: o vendedor liga "Estou no campus" (US04) e aparece no mapa do campus (US06); para isso, ele precisa de um perfil de vendedor (US03), de uma conta (US01) e de login (US02).
 
-#### Entregue
+#### O que foi implementado?
 
 Todas as cinco histórias foram concluídas e publicadas na release [v0.1.0](https://github.com/ES2-UFPI/UniVendas/releases/tag/v0.1.0) e em https://univendas-ufpi.netlify.app.
 
@@ -74,19 +74,27 @@ Burndown (pontos restantes): 38 em 15/10, 25 em 20/10, 12 em 22/10 e 0 em 26/10.
 
 #### Feedback do Product Owner
 
-A preencher depois da reunião: o que o professor pediu para adicionar, remover ou mudar no Product Backlog.
+O professor gostou do projeto e do andamento. Os principais pontos foram:
 
-### Retrospectiva da sprint
+- **Foco no valor para o usuário.** Num protótipo real, algumas coisas que fizemos não seriam estritamente necessárias: o login poderia usar contas de teste fixas no código, e o CI/CD poderia ficar para depois. O esforço deveria ir primeiro para as funções de mais valor para o usuário. A equipe decidiu manter o que já foi feito, porque a base já está pronta e testada, e seguir priorizando as funções centrais na Sprint 2.
+- **Faltou a branch `dev`.** Todo merge foi direto para a `main`. O certo é desenvolver na `dev` e só levar para a `main` o que vai para uma release. Isso também evita um deploy no Netlify a cada merge; o plano gratuito do Netlify chegou a avisar que os créditos estavam acabando.
+- **Sugestões de funcionalidades**, registradas aqui e ainda não incluídas no Product Backlog:
+  - um chat dentro do app para o estudante falar com o vendedor;
+  - o vendedor poder ocultar o próprio número, por privacidade. Nesse caso o contato seria feito pelo chat, então as duas sugestões andam juntas.
 
-A preencher no fechamento da sprint.
+### Sprint Retrospective
 
-### Avaliação da equipe
+Feita depois da Sprint Review. Seguimos a diretiva da retrospectiva: o objetivo é melhorar o processo, não julgar o desempenho de ninguém.
 
-A pontuação normaliza a nota de cada integrante: a equipe tem 3 pontos para distribuir entre os 3 integrantes, e 1,0 significa que a pessoa trabalhou tanto quanto as outras.
+#### O que funcionou
 
-| Integrante | Atividades desenvolvidas na Sprint 1 | Pontuação |
-|---|---|---:|
-| [Maria Eduarda](https://github.com/DudaGomes) | Responsável pela US03 (perfil de vendedor, 11 pts) e pelas telas do mapa da US06: tabelas `vendedores` e `contatos` com RLS (#59), bucket de fotos (#60), salvar o perfil com a `VendedorFactory` (#61), validações (#62), tela "Quero vender" com foto comprimida (#63), tela do mapa (#71) e balão do marcador (#73), em 7 PRs ([#80](https://github.com/ES2-UFPI/UniVendas/pull/80), [#81](https://github.com/ES2-UFPI/UniVendas/pull/81), [#82](https://github.com/ES2-UFPI/UniVendas/pull/82), [#83](https://github.com/ES2-UFPI/UniVendas/pull/83), [#84](https://github.com/ES2-UFPI/UniVendas/pull/84), [#88](https://github.com/ES2-UFPI/UniVendas/pull/88), [#97](https://github.com/ES2-UFPI/UniVendas/pull/97)). Revisou os 6 PRs do João e 3 do Antonio. 14 pontos de tarefas. | 1,0 |
-| [Antonio Inácio](https://github.com/antonioinaciodev) | Líder da sprint: planejamento, quadro, wiki, burndown e reuniões diárias. Responsável pela US01 e pela US02 (13 pts): Supabase (#50), tabela `perfis` (#51), repositório de autenticação (#52, #55), validações (#53), telas de cadastro e login (#54, #56), sessão (#57) e rotas protegidas (#58), além do projeto base (#64), da Definition of Done da equipe (#66), da correção da migração (#87) e da rota do painel (#99), em 13 PRs ([#74](https://github.com/ES2-UFPI/UniVendas/pull/74) a [#77](https://github.com/ES2-UFPI/UniVendas/pull/77), [#86](https://github.com/ES2-UFPI/UniVendas/pull/86), [#87](https://github.com/ES2-UFPI/UniVendas/pull/87), [#90](https://github.com/ES2-UFPI/UniVendas/pull/90), [#91](https://github.com/ES2-UFPI/UniVendas/pull/91), [#93](https://github.com/ES2-UFPI/UniVendas/pull/93) a [#96](https://github.com/ES2-UFPI/UniVendas/pull/96), [#100](https://github.com/ES2-UFPI/UniVendas/pull/100)). Revisou PRs da Duda e criou a release v0.1.0. 14 pontos de tarefas. | 1,0 |
-| [João Marcelo](https://github.com/joaozin3661) | Responsável pela US04 (presença, 8 pts) e pelo tempo real da US06: serviço de localização (#69), tabela `presenca` e função `registrar_presenca` com o perímetro (#67), repositório de presença (#68), painel "Estou no campus" (#70) e lista de vendedores ativos com Supabase Realtime (#72), além do CI e do deploy no Netlify (#65), em 6 PRs ([#78](https://github.com/ES2-UFPI/UniVendas/pull/78), [#79](https://github.com/ES2-UFPI/UniVendas/pull/79), [#85](https://github.com/ES2-UFPI/UniVendas/pull/85), [#89](https://github.com/ES2-UFPI/UniVendas/pull/89), [#92](https://github.com/ES2-UFPI/UniVendas/pull/92), [#98](https://github.com/ES2-UFPI/UniVendas/pull/98)). Revisou os 13 PRs do Antonio. 11 pontos de tarefas. | 1,0 |
-| **Total** | | **3,0** |
+- Quadro com histórias e tarefas como sub-issues, pontos por tarefa e burndown atualizado nas reuniões diárias.
+- Todo código entrou por PR com revisão em rodízio, e o CI (lint, formatação, testes e build) barrou problemas antes do merge. A sprint terminou com 173 testes automatizados.
+- Definition of Done escrita e usada no modelo de PR.
+- A meta da sprint foi cumprida: 39 de 39 pontos.
+
+#### Problemas
+
+1. **Sem branch `dev`.** Tudo foi direto para a `main`, então ela não representa só as versões de release, e o Netlify publicou a cada merge, gastando os créditos do plano gratuito.
+2. **Integração conferida só no fim.** Cada tarefa passou nos testes, mas o fluxo completo só foi testado no app publicado em 26/10. Só aí vimos que o painel do vendedor não tinha rota, e que o deploy automático do Netlify estava parado desde por volta de 21/10.
+3. **Trabalho concentrado no fim da sprint.** Em 22/10 ainda faltavam 12 de 38 pontos, a sprint foi estendida até 27/10, e as tarefas de login (#55 a #58) entraram como quatro PRs empilhados que precisavam ser mergeados em ordem.
