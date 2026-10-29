@@ -1,4 +1,4 @@
-## Product Backlog
+### Product Backlog
 
 O backlog está em ordem de prioridade, pelo valor para o usuário. O centro do MVP é **o vendedor ficar ativo no campus, o estudante encontrá-lo no mapa e chamá-lo no WhatsApp**, por isso essas funções vêm primeiro. O período tem **duas sprints**: as posições 1 a 5 formam a Sprint 1, as posições 6 a 10 a Sprint 2, e o restante fica para depois do período. Conta e login (US01 e US02) não são o objetivo do app, mas entram na Sprint 1 porque o vendedor precisa de uma conta para aparecer no mapa.
 
