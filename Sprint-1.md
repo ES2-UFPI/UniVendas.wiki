@@ -54,11 +54,11 @@ Os pontos ficam em cada atividade (sub-issue), estimados com Planning Poker na e
 
 27/10/2026, em sala de aula, com o Product Owner (professor).
 
-#### O que foi planejado?
+### O que foi planejado?
 
 As cinco histórias da tabela acima, em ordem de prioridade, somando 38 pontos: o vendedor liga "Estou no campus" (US04) e aparece no mapa do campus (US06); para isso, ele precisa de um perfil de vendedor (US03), de uma conta (US01) e de login (US02).
 
-#### O que foi implementado?
+### O que foi implementado?
 
 Todas as cinco histórias foram concluídas e publicadas na release [v0.1.0](https://github.com/ES2-UFPI/UniVendas/releases/tag/v0.1.0) e em https://univendas-ufpi.netlify.app.
 
@@ -72,7 +72,7 @@ Todas as cinco histórias foram concluídas e publicadas na release [v0.1.0](htt
 
 Burndown (pontos restantes): 38 em 15/10, 25 em 20/10, 12 em 22/10 e 0 em 26/10. Durante a conferência de 26/10, a equipe viu que o painel do vendedor não tinha rota, o que impedia qualquer vendedor de aparecer no mapa; a correção virou a tarefa [#99](https://github.com/ES2-UFPI/UniVendas/issues/99) (1 ponto) e entrou no mesmo dia.
 
-#### Feedback do Product Owner
+### Feedback do Product Owner
 
 O professor gostou do projeto e do andamento. Os principais pontos foram:
 
