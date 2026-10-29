@@ -98,3 +98,25 @@ Feita depois da Sprint Review. Seguimos a diretiva da retrospectiva: o objetivo 
 1. **Sem branch `dev`.** Tudo foi direto para a `main`, então ela não representa só as versões de release, e o Netlify publicou a cada merge, gastando os créditos do plano gratuito.
 2. **Integração conferida só no fim.** Cada tarefa passou nos testes, mas o fluxo completo só foi testado no app publicado em 26/10. Só aí vimos que o painel do vendedor não tinha rota, e que o deploy automático do Netlify estava parado desde por volta de 21/10.
 3. **Trabalho concentrado no fim da sprint.** Em 22/10 ainda faltavam 12 de 38 pontos, a sprint foi estendida até 27/10, e as tarefas de login (#55 a #58) entraram como quatro PRs empilhados que precisavam ser mergeados em ordem.
+4. **Conflito entre migrações do banco.** Duas pessoas criaram migrações com a mesma versão, e o `supabase db push` quebrou até a correção (#87).
+5. **Tempo em funções de suporte.** Login completo e CI/CD consumiram tempo que, pelo feedback do PO, poderia ter ido para funções de mais valor para o usuário.
+6. **Registro atrasado.** O resumo da reunião diária de 27/10 foi preenchido depois do dia.
+
+#### Ações para a Sprint 2
+
+1. Criar a branch `dev` como padrão do repositório. Os PRs passam a apontar para a `dev`, e a `main` só recebe merges de release. O Netlify continua publicando a partir da `main`, então só publica nas releases.
+2. Ao fechar cada história, testar o fluxo completo no app publicado (ou num deploy de teste) e conferir se toda tela nova tem rota e link no menu.
+3. Começar pelas tarefas que entregam valor ao usuário, abrir PRs menores e mais cedo, e evitar PRs empilhados no fim da sprint.
+4. Antes de abrir um PR com migração, conferir as versões que já estão na `dev` e usar a data e hora reais da criação no nome do arquivo.
+5. Preencher o resumo da reunião diária no próprio dia.
+
+### Avaliação da equipe
+
+A pontuação normaliza a nota de cada integrante: a equipe tem 3 pontos para distribuir entre os 3 integrantes, e 1,0 significa que a pessoa trabalhou tanto quanto as outras.
+
+| Integrante | Atividades desenvolvidas na Sprint 1 | Pontuação |
+|---|---|---:|
+| [Maria Eduarda](https://github.com/DudaGomes) | Responsável pela US03 (perfil de vendedor, 11 pts) e pelas telas do mapa da US06: tabelas `vendedores` e `contatos` com RLS (#59), bucket de fotos (#60), salvar o perfil com a `VendedorFactory` (#61), validações (#62), tela "Quero vender" com foto comprimida (#63), tela do mapa (#71) e balão do marcador (#73), em 7 PRs ([#80](https://github.com/ES2-UFPI/UniVendas/pull/80), [#81](https://github.com/ES2-UFPI/UniVendas/pull/81), [#82](https://github.com/ES2-UFPI/UniVendas/pull/82), [#83](https://github.com/ES2-UFPI/UniVendas/pull/83), [#84](https://github.com/ES2-UFPI/UniVendas/pull/84), [#88](https://github.com/ES2-UFPI/UniVendas/pull/88), [#97](https://github.com/ES2-UFPI/UniVendas/pull/97)). Revisou os 6 PRs do João e 3 do Antonio. 14 pontos de tarefas. | 1,0 |
+| [Antonio Inácio](https://github.com/antonioinaciodev) | Líder da sprint: planejamento, quadro, wiki, burndown e reuniões diárias. Responsável pela US01 e pela US02 (13 pts): Supabase (#50), tabela `perfis` (#51), repositório de autenticação (#52, #55), validações (#53), telas de cadastro e login (#54, #56), sessão (#57) e rotas protegidas (#58), além do projeto base (#64), da Definition of Done da equipe (#66), da correção da migração (#87) e da rota do painel (#99), em 13 PRs ([#74](https://github.com/ES2-UFPI/UniVendas/pull/74) a [#77](https://github.com/ES2-UFPI/UniVendas/pull/77), [#86](https://github.com/ES2-UFPI/UniVendas/pull/86), [#87](https://github.com/ES2-UFPI/UniVendas/pull/87), [#90](https://github.com/ES2-UFPI/UniVendas/pull/90), [#91](https://github.com/ES2-UFPI/UniVendas/pull/91), [#93](https://github.com/ES2-UFPI/UniVendas/pull/93) a [#96](https://github.com/ES2-UFPI/UniVendas/pull/96), [#100](https://github.com/ES2-UFPI/UniVendas/pull/100)). Revisou PRs da Duda e criou a release v0.1.0. 14 pontos de tarefas. | 1,0 |
+| [João Marcelo](https://github.com/joaozin3661) | Responsável pela US04 (presença, 8 pts) e pelo tempo real da US06: serviço de localização (#69), tabela `presenca` e função `registrar_presenca` com o perímetro (#67), repositório de presença (#68), painel "Estou no campus" (#70) e lista de vendedores ativos com Supabase Realtime (#72), além do CI e do deploy no Netlify (#65), em 6 PRs ([#78](https://github.com/ES2-UFPI/UniVendas/pull/78), [#79](https://github.com/ES2-UFPI/UniVendas/pull/79), [#85](https://github.com/ES2-UFPI/UniVendas/pull/85), [#89](https://github.com/ES2-UFPI/UniVendas/pull/89), [#92](https://github.com/ES2-UFPI/UniVendas/pull/92), [#98](https://github.com/ES2-UFPI/UniVendas/pull/98)). Revisou os 13 PRs do Antonio. 11 pontos de tarefas. | 1,0 |
+| **Total** | | **3,0** |
