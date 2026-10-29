@@ -8,5 +8,6 @@
 - [[Regras de Negócio|Regras de Negócio]]
 - [[Product Backlog|Product Backlog]]
 - [[Sprint 1|Sprint 1]]
+- [[Sprint 2|Sprint 2]]
 - [[Definition of Done|Definition of Done]]
 - [[Tutoriais|Tutoriais]]
