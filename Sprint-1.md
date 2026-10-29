@@ -9,7 +9,7 @@ O período tem **duas sprints**. As histórias do [Product Backlog](Product-Back
 
 As histórias US11 a US17 ficam para depois do período.
 
-## Sprint 1
+# Sprint 1
 
 ### Informações da sprint
 
