@@ -23,6 +23,7 @@
 |---|---|
 | [Product Backlog](Product-Backlog) | Itens do produto em ordem de prioridade, com critérios de aceitação e estimativas |
 | [Sprint 1](Sprint-1) | Planejamento, Sprint Review, release v0.1.0 e avaliação da equipe da Sprint 1 (15/10 a 27/10/2026) |
+| [Sprint 2](Sprint-2) | Planejamento, Sprint Review, retrospectiva e avaliação da equipe da Sprint 2 (a definir) |
 
 ## Resumo da arquitetura
 
