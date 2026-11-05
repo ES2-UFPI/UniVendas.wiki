@@ -1,3 +1,5 @@
+# Definition of Done
+
 Combinado da equipe sobre quando um trabalho está pronto. Vale para todas as tarefas e histórias a partir da Sprint 1.
 
 ## Tarefa pronta
@@ -5,22 +7,28 @@ Combinado da equipe sobre quando um trabalho está pronto. Vale para todas as ta
 Uma tarefa (issue do tipo Task, título `[USxx] ...` ou `[BASE] ...`) está pronta quando:
 
 1. Faz o que pede o "Pronto quando" da issue.
-2. Está numa branch própria (`tipo/numero-descricao`, a partir do `main` atualizado) com pull request para o `main`.
+2. Está numa branch própria (`tipo/numero-descricao`, a partir da `dev` atualizada) com pull request para a `dev`.
 3. O pull request tem o título igual ao da tarefa e `Closes #N` na descrição, sendo N o número da tarefa.
 4. `npm run lint`, `npm run format:check`, `npm test` e `npm run build` passam na máquina de quem fez e no CI do GitHub Actions.
 5. Regras de negócio novas (pastas `domain` e view models) têm testes no Vitest.
 6. Se mexeu no banco, tem uma migração nova em `supabase/migrations` e os tipos foram gerados de novo com `npm run db:types`.
 7. Não tem chave nem segredo no código, nos commits ou nas issues.
 8. Outro membro revisou, rodou o projeto na própria máquina e aprovou. Rodízio: João revisa Antonio, Duda revisa João, Antonio revisa Duda.
-9. Foi feito o merge no `main` e a tarefa foi para Done no quadro.
+9. Foi feito o merge na `dev` e a tarefa foi para Done no quadro.
 
 ## História pronta
 
 Uma história (`USxx - ...`) está pronta quando:
 
 1. Todas as sub-issues estão em Done.
-2. Os critérios de aceitação do [[Product Backlog|Product Backlog]] foram conferidos no app publicado no Netlify.
+2. Os critérios de aceitação do [[Product Backlog|Product Backlog]] foram conferidos no app rodando a partir da `dev` (`npm run build` e `npm run preview`) e, depois da release, de novo no app publicado no Netlify.
 3. A história foi fechada no GitHub. O GitHub não fecha a história sozinho.
+
+## Branches e releases
+
+- `dev` é a branch padrão: todo pull request de tarefa aponta para ela.
+- `main` só recebe o pull request de release (`dev` → `main`, título `Release vX.Y.Z`) no fim da sprint. O Netlify publica só a `main`.
+- Depois do merge da release: tag e release `vX.Y.Z` no GitHub e conferência do app publicado.
 
 ## Regras do quadro
 
