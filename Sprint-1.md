@@ -5,7 +5,7 @@ O período tem **duas sprints**. As histórias do [Product Backlog](Product-Back
 | Sprint | Período | Histórias |
 |---|---|---|
 | 1 | 15/10 a 27/10 | US04, US06, US03, US01, US02 |
-| 2 | a definir | US07, US08, US05, US10, US09 |
+| 2 | 05/11 a 17/11 | US07, US08, US05, US10, US09 |
 
 As histórias US11 a US17 ficam para depois do período.
 
