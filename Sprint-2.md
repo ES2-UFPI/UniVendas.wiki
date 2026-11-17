@@ -20,8 +20,8 @@ As histórias US11 a US17 ficam para depois do período.
 | Duração | 13 dias |
 | Líder da sprint | [João Marcelo](https://github.com/joaozin3661) |
 | Total de pontos planejados | 39 |
-| Pontos entregues | |
-| Release | |
+| Pontos entregues | 39 de 39 |
+| Release | [v0.2.0](https://github.com/ES2-UFPI/UniVendas/releases/tag/v0.2.0) |
 | Quadro | [GitHub Project UniVendas](https://github.com/orgs/ES2-UFPI/projects/132) |
 
 ### Meta da sprint
@@ -54,7 +54,21 @@ Rodízio de revisão: João revisa Antonio, Duda revisa João, Antonio revisa Du
 
 ### O que foi planejado?
 
+As cinco histórias da tabela acima, em ordem de prioridade, somando 39 pontos: o estudante chama o vendedor no WhatsApp (US07); o vendedor cadastra os itens que vende (US08), acompanha e desliga a própria presença (US05) e marca item como esgotado (US09); e o estudante vê o perfil do vendedor (US10). A sprint também cumpre as ações da retrospectiva da Sprint 1, com as tarefas de base [#120](https://github.com/ES2-UFPI/UniVendas/issues/120) (branch `dev`) e [#121](https://github.com/ES2-UFPI/UniVendas/issues/121) (conferência do fluxo no app publicado).
+
 ### O que foi implementado?
+
+As cinco histórias foram concluídas e publicadas na release [v0.2.0](https://github.com/ES2-UFPI/UniVendas/releases/tag/v0.2.0) e em https://univendas-ufpi.netlify.app. As 19 tarefas das cinco histórias (#101 a #119) foram entregues, e a sprint terminou com 357 testes automatizados em 37 arquivos.
+
+| História | Entregue | O que a pessoa consegue fazer |
+|---|---|---|
+| US07 [#12](https://github.com/ES2-UFPI/UniVendas/issues/12) | sim | O estudante toca no marcador e chama o vendedor pelo botão "WhatsApp" (com mensagem pronta) ou "Ligar". |
+| US08 [#14](https://github.com/ES2-UFPI/UniVendas/issues/14) | sim | O vendedor abre "Meus itens" e cria, edita e remove itens com nome, preço, categoria e foto comprimida no celular. |
+| US05 [#10](https://github.com/ES2-UFPI/UniVendas/issues/10) | sim | O vendedor liga a presença (com ponto fixo no mapa, se quiser), o app acompanha o GPS e envia sinal a cada 2 minutos ou 25 m, e ele pode desligar. Ao reabrir o app no campus a presença volta sozinha, e quem fica 30 minutos sem sinal sai do mapa. |
+| US10 [#16](https://github.com/ES2-UFPI/UniVendas/issues/16) | sim | O estudante abre o perfil pelo link "Ver perfil" do balão e vê foto, nome, descrição, contatos, itens com preço e "No campus agora" ou "Fora do campus agora". |
+| US09 [#15](https://github.com/ES2-UFPI/UniVendas/issues/15) | sim | Com um toque, o vendedor marca o item como esgotado ou disponível. No perfil, o esgotado aparece riscado e com a marca "Esgotado". |
+
+Burndown (pontos restantes): 39 em 05/11, 27 em 10/11, 18 em 12/11, 11 em 16/11 e 0 em 17/11.
 
 ### Feedback do Product Owner
 
@@ -72,7 +86,27 @@ A pontuação normaliza a nota de cada integrante: a equipe tem 3 pontos para di
 
 | Integrante | Atividades desenvolvidas na Sprint 2 | Pontuação |
 |---|---|---:|
-| [Maria Eduarda](https://github.com/DudaGomes) | | |
-| [Antonio Inácio](https://github.com/antonioinaciodev) | | |
-| [João Marcelo](https://github.com/joaozin3661) | | |
+| [Maria Eduarda](https://github.com/DudaGomes) | Responsável pela US08 (itens à venda, 13 pts): tabelas `categorias` e `itens` com RLS (#103), domínio `Item` e `SupabaseItemRepository` (#104), validações no `useItensViewModel` (#105), tela "Meus itens" com lista e remover (#106) e formulário de criar e editar com foto comprimida (#107), mais o novo visual do login (#129), em 6 PRs ([#123](https://github.com/ES2-UFPI/UniVendas/pull/123), [#124](https://github.com/ES2-UFPI/UniVendas/pull/124), [#128](https://github.com/ES2-UFPI/UniVendas/pull/128), [#131](https://github.com/ES2-UFPI/UniVendas/pull/131), [#134](https://github.com/ES2-UFPI/UniVendas/pull/134), [#135](https://github.com/ES2-UFPI/UniVendas/pull/135)). Revisou os PRs [#125](https://github.com/ES2-UFPI/UniVendas/pull/125), [#130](https://github.com/ES2-UFPI/UniVendas/pull/130) e [#133](https://github.com/ES2-UFPI/UniVendas/pull/133) do João. Ficou indisponível no fim da sprint, e as tarefas #118 e #119 da US09, planejadas para ela, foram assumidas pelo João. 13 pontos de tarefas. | 1,0 |
+| [Antonio Inácio](https://github.com/antonioinaciodev) | Responsável pela US07 (3 pts), pela US10 (6 pts) e por parte da US05: links de contato (#101) e botões no balão (#102), `pg_cron` dos 30 minutos (#109), ponto fixo no mapa (#112), `buscarPerfil` (#115), tela do perfil (#116) e link "Ver perfil" (#117), além da branch `dev` com o CI e o Netlify (#120) e da regra de coautoria no CI, em 9 PRs ([#122](https://github.com/ES2-UFPI/UniVendas/pull/122), [#126](https://github.com/ES2-UFPI/UniVendas/pull/126), [#127](https://github.com/ES2-UFPI/UniVendas/pull/127), [#132](https://github.com/ES2-UFPI/UniVendas/pull/132), [#136](https://github.com/ES2-UFPI/UniVendas/pull/136), [#137](https://github.com/ES2-UFPI/UniVendas/pull/137), [#138](https://github.com/ES2-UFPI/UniVendas/pull/138), [#143](https://github.com/ES2-UFPI/UniVendas/pull/143), [#144](https://github.com/ES2-UFPI/UniVendas/pull/144)). Revisou os 6 PRs da Duda e os 4 mais recentes do João ([#139](https://github.com/ES2-UFPI/UniVendas/pull/139) a [#142](https://github.com/ES2-UFPI/UniVendas/pull/142)). 14 pontos de tarefas. | 1,0 |
+| [João Marcelo](https://github.com/joaozin3661) | Líder da sprint: planejamento, quadro, burndown, reuniões diárias, wiki e release v0.2.0. Responsável pela maior parte da US05 e por duas tarefas da US09: `desligar_presenca` (#108), `desligar` e `enviarSinal` no repositório (#110), acompanhar o GPS com sinal a cada 2 minutos ou 25 m (#111, regra no domínio com testes escritos primeiro), religar sozinho e avisar (#113) e botão "Desligar" no painel (#114), além de alternar disponível e esgotado (#118) e mostrar o item esgotado no perfil (#119), em 7 PRs ([#125](https://github.com/ES2-UFPI/UniVendas/pull/125), [#130](https://github.com/ES2-UFPI/UniVendas/pull/130), [#133](https://github.com/ES2-UFPI/UniVendas/pull/133), [#139](https://github.com/ES2-UFPI/UniVendas/pull/139), [#140](https://github.com/ES2-UFPI/UniVendas/pull/140), [#141](https://github.com/ES2-UFPI/UniVendas/pull/141), [#142](https://github.com/ES2-UFPI/UniVendas/pull/142)). Revisou os 9 PRs do Antonio. 12 pontos de tarefas. | 1,0 |
 | **Total** | | **3,0** |
+
+### Evidência de testes por integrante
+
+Integração contínua e testes são requisitos desta iteração. Cada PR roda lint, formatação, testes (Vitest) e build no GitHub Actions (job `verificar`), e só entra na `dev` com o CI verde. A tabela mostra, para cada integrante, tarefas em que escreveu testes.
+
+| Integrante | Issue | PR | Testes escritos |
+|---|---|---|---|
+| Maria Eduarda | [#105](https://github.com/ES2-UFPI/UniVendas/issues/105) Validar nome, preço e categoria folha | [#124](https://github.com/ES2-UFPI/UniVendas/pull/124) | `validacoesItem.test.ts`, `useItensViewModel.test.ts` |
+| Maria Eduarda | [#104](https://github.com/ES2-UFPI/UniVendas/issues/104) Domínio `Item` e `SupabaseItemRepository` | [#128](https://github.com/ES2-UFPI/UniVendas/pull/128) | `SupabaseItemRepository.test.ts` |
+| Maria Eduarda | [#106](https://github.com/ES2-UFPI/UniVendas/issues/106) e [#107](https://github.com/ES2-UFPI/UniVendas/issues/107) Tela "Meus itens" e formulário | [#134](https://github.com/ES2-UFPI/UniVendas/pull/134), [#135](https://github.com/ES2-UFPI/UniVendas/pull/135) | `MeusItensPage.test.tsx`, `useItensViewModel.lista.test.ts`, `useItensViewModel.formulario.test.ts`, `Categoria.test.ts` |
+| Antonio Inácio | [#101](https://github.com/ES2-UFPI/UniVendas/issues/101) Links de contato | [#127](https://github.com/ES2-UFPI/UniVendas/pull/127) | `ContatoService.test.ts` |
+| Antonio Inácio | [#115](https://github.com/ES2-UFPI/UniVendas/issues/115) `buscarPerfil(id)` | [#137](https://github.com/ES2-UFPI/UniVendas/pull/137) | `SupabaseVendedorRepository.perfil.test.ts` |
+| Antonio Inácio | [#116](https://github.com/ES2-UFPI/UniVendas/issues/116) Tela do perfil | [#138](https://github.com/ES2-UFPI/UniVendas/pull/138) | `PerfilVendedorPage.test.tsx` |
+| Antonio Inácio | [#112](https://github.com/ES2-UFPI/UniVendas/issues/112) Ponto fixo no mapa | [#144](https://github.com/ES2-UFPI/UniVendas/pull/144) | `usePainelVendedorViewModel.test.ts`, `PainelVendedorPage.test.tsx`, `MarcaPresencaAtiva.test.ts` |
+| João Marcelo | [#111](https://github.com/ES2-UFPI/UniVendas/issues/111) GPS com sinal a cada 2 min ou 25 m | [#139](https://github.com/ES2-UFPI/UniVendas/pull/139) | `RegraSinal.test.ts` (TDD: escrito antes da regra), `localizacaoService.test.ts`, `usePainelVendedorViewModel.test.ts` |
+| João Marcelo | [#113](https://github.com/ES2-UFPI/UniVendas/issues/113) Religar sozinho e avisar | [#140](https://github.com/ES2-UFPI/UniVendas/pull/140) | `MarcaPresencaAtiva.test.ts`, `usePainelVendedorViewModel.test.ts` |
+| João Marcelo | [#110](https://github.com/ES2-UFPI/UniVendas/issues/110) `desligar` e `enviarSinal` no repositório | [#130](https://github.com/ES2-UFPI/UniVendas/pull/130) | `SupabasePresencaRepository.test.ts` |
+| João Marcelo | [#118](https://github.com/ES2-UFPI/UniVendas/issues/118) e [#119](https://github.com/ES2-UFPI/UniVendas/issues/119) Esgotado | [#141](https://github.com/ES2-UFPI/UniVendas/pull/141), [#142](https://github.com/ES2-UFPI/UniVendas/pull/142) | `SupabaseItemRepository.test.ts`, `useItensViewModel.lista.test.ts`, `ItemDoPerfil.test.tsx` |
+
+Ao fim da sprint, o CI da `dev` roda 357 testes em 37 arquivos.
