@@ -72,13 +72,33 @@ Burndown (pontos restantes): 39 em 05/11, 27 em 10/11, 18 em 12/11, 11 em 16/11 
 
 ### Feedback do Product Owner
 
+(Preencher depois da apresentação de 17/11.)
+
 ### Sprint Retrospective
 
 #### O que funcionou
 
+- As ações da retrospectiva da Sprint 1 foram cumpridas: a branch `dev` virou a padrão, a `main` só recebe releases, e o Netlify parou de publicar a cada merge.
+- As branches `dev` e `main` ficaram protegidas (1 aprovação e o check `verificar` obrigatórios), então nada entrou sem revisão e sem CI verde.
+- Os testes automatizados passaram de 173 para 357, e cada membro escreveu testes nas próprias tarefas (ver [Evidência de testes por integrante](#evidência-de-testes-por-integrante)).
+- O padrão Strategy, que estava só na arquitetura, entrou no código com os canais de contato.
+- A meta da sprint foi cumprida: todas as histórias planejadas foram entregues.
+
 #### Problemas
 
+1. **Trabalho concentrado no fim de novo.** Em 12/11 ainda faltavam 18 pontos; 11 pontos entraram entre a noite de 16/11 e a madrugada de 17/11, véspera da entrega.
+2. **Conflitos entre PRs paralelos.** "Meus itens" (#134, #135) e o perfil do vendedor (#137, #138) mexeram no mesmo repositório de vendedores e nas mesmas rotas, e os dois PRs do perfil precisaram resolver conflito antes do merge.
+3. **PRs empilhados.** #135 dependia do #134, #138 do #137, #140 do #139 e #144 do #143, o que obrigou a mergear em ordem e atrasou revisões.
+4. **Pontos fora do quadro no início.** As tarefas da Sprint 2 ficaram sem Estimate no quadro até 10/11, então o burndown dos primeiros dias não refletia o planejamento.
+5. **Ferramenta de IA como coautora.** Dois commits chegaram à `dev` com IA como coautora. A `dev` foi corrigida, e o CI passou a barrar isso ([#126](https://github.com/ES2-UFPI/UniVendas/pull/126)).
+6. **Teste do app só em preview local.** Como o Netlify só publica a `main`, a conferência do fluxo (#121) foi feita com o build local da `dev`, e parte dela só pode ser repetida no app publicado depois da release.
+
 #### Ações para a próxima sprint
+
+1. Dividir a sprint em duas metades com uma meta parcial de pontos; quem passar da metade sem PR aberto avisa na reunião diária.
+2. Antes de começar tarefas que mexem nos mesmos arquivos (repositórios e rotas), combinar na reunião diária quem entra primeiro.
+3. Preencher o Estimate no quadro no próprio Sprint Planning.
+4. Ligar os Deploy Previews do Netlify só para PRs de release, para conferir o app publicado antes do merge na `main`.
 
 ### Avaliação da equipe
 
@@ -90,6 +110,21 @@ A pontuação normaliza a nota de cada integrante: a equipe tem 3 pontos para di
 | [Antonio Inácio](https://github.com/antonioinaciodev) | Responsável pela US07 (3 pts), pela US10 (6 pts) e por parte da US05: links de contato (#101) e botões no balão (#102), `pg_cron` dos 30 minutos (#109), ponto fixo no mapa (#112), `buscarPerfil` (#115), tela do perfil (#116) e link "Ver perfil" (#117), além da branch `dev` com o CI e o Netlify (#120) e da regra de coautoria no CI, em 9 PRs ([#122](https://github.com/ES2-UFPI/UniVendas/pull/122), [#126](https://github.com/ES2-UFPI/UniVendas/pull/126), [#127](https://github.com/ES2-UFPI/UniVendas/pull/127), [#132](https://github.com/ES2-UFPI/UniVendas/pull/132), [#136](https://github.com/ES2-UFPI/UniVendas/pull/136), [#137](https://github.com/ES2-UFPI/UniVendas/pull/137), [#138](https://github.com/ES2-UFPI/UniVendas/pull/138), [#143](https://github.com/ES2-UFPI/UniVendas/pull/143), [#144](https://github.com/ES2-UFPI/UniVendas/pull/144)). Revisou os 6 PRs da Duda e os 4 mais recentes do João ([#139](https://github.com/ES2-UFPI/UniVendas/pull/139) a [#142](https://github.com/ES2-UFPI/UniVendas/pull/142)). 14 pontos de tarefas. | 1,0 |
 | [João Marcelo](https://github.com/joaozin3661) | Líder da sprint: planejamento, quadro, burndown, reuniões diárias, wiki e release v0.2.0. Responsável pela maior parte da US05 e por duas tarefas da US09: `desligar_presenca` (#108), `desligar` e `enviarSinal` no repositório (#110), acompanhar o GPS com sinal a cada 2 minutos ou 25 m (#111, regra no domínio com testes escritos primeiro), religar sozinho e avisar (#113) e botão "Desligar" no painel (#114), além de alternar disponível e esgotado (#118) e mostrar o item esgotado no perfil (#119), em 7 PRs ([#125](https://github.com/ES2-UFPI/UniVendas/pull/125), [#130](https://github.com/ES2-UFPI/UniVendas/pull/130), [#133](https://github.com/ES2-UFPI/UniVendas/pull/133), [#139](https://github.com/ES2-UFPI/UniVendas/pull/139), [#140](https://github.com/ES2-UFPI/UniVendas/pull/140), [#141](https://github.com/ES2-UFPI/UniVendas/pull/141), [#142](https://github.com/ES2-UFPI/UniVendas/pull/142)). Revisou os 9 PRs do Antonio. 12 pontos de tarefas. | 1,0 |
 | **Total** | | **3,0** |
+
+### Integração contínua e testes
+
+O workflow [CI](https://github.com/ES2-UFPI/UniVendas/actions/workflows/ci.yml) roda em todo PR e em todo push nas branches `dev` e `main`. O job `verificar` faz, em ordem:
+
+1. confere se nenhum commit do PR tem ferramenta de IA como autora ou coautora;
+2. `npm ci`;
+3. `npm run lint` (ESLint);
+4. `npm run format:check` (Prettier);
+5. `npm test` (Vitest com Testing Library);
+6. `npm run build` (TypeScript e Vite).
+
+O check `verificar` é obrigatório nas regras de proteção da `dev` e da `main`: sem ele verde, o PR não pode ser mergeado. Na Sprint 2 todos os PRs passaram pelo CI. Ao fim da sprint são **357 testes em 37 arquivos** (eram 173 na v0.1.0), todos passando ([execução do CI no último PR](https://github.com/ES2-UFPI/UniVendas/actions/runs/44012329212)).
+
+Os testes seguem a arquitetura: as regras de domínio são testadas direto (`validacoesItem`, `RegraSinal`, `ContatoService`), os repositórios com um cliente do Supabase falso, os ViewModels com repositórios falsos e as telas com a Testing Library.
 
 ### Evidência de testes por integrante
 
