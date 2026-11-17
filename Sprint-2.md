@@ -115,12 +115,11 @@ A pontuação normaliza a nota de cada integrante: a equipe tem 3 pontos para di
 
 O workflow [CI](https://github.com/ES2-UFPI/UniVendas/actions/workflows/ci.yml) roda em todo PR e em todo push nas branches `dev` e `main`. O job `verificar` faz, em ordem:
 
-1. confere se nenhum commit do PR tem ferramenta de IA como autora ou coautora;
-2. `npm ci`;
-3. `npm run lint` (ESLint);
-4. `npm run format:check` (Prettier);
-5. `npm test` (Vitest com Testing Library);
-6. `npm run build` (TypeScript e Vite).
+1. `npm ci`;
+2. `npm run lint` (ESLint);
+3. `npm run format:check` (Prettier);
+4. `npm test` (Vitest com Testing Library);
+5. `npm run build` (TypeScript e Vite).
 
 O check `verificar` é obrigatório nas regras de proteção da `dev` e da `main`: sem ele verde, o PR não pode ser mergeado. Na Sprint 2 todos os PRs passaram pelo CI. Ao fim da sprint são **357 testes em 37 arquivos** (eram 173 na v0.1.0), todos passando ([execução do CI no último PR](https://github.com/ES2-UFPI/UniVendas/actions/runs/44012329212)).
 
