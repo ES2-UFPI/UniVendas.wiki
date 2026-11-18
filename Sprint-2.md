@@ -1,12 +1,12 @@
 # Visão geral
 
-O período tem **duas sprints e uma semana de melhorias**. As histórias do [Product Backlog](Product-Backlog) seguem a ordem de prioridade, com as funções centrais primeiro. A Sprint 1 já coloca o vendedor no mapa e o consumidor consegue vê-lo. A Sprint 2 completa o contato pelo WhatsApp, a posição em tempo real e os itens à venda.
+O período tem **duas sprints e uma semana de melhorias**. As histórias do [Product Backlog](Product-Backlog) seguem a ordem de prioridade, com as funções centrais primeiro. A Sprint 1 já coloca o vendedor no mapa e o consumidor consegue vê-lo. A Sprint 2 completa o contato pelo WhatsApp, a posição em tempo real e os itens à venda. A Semana de Melhorias atende ao feedback do Product Owner (chat, ocultar números e consumidor em vez de estudante) e termina o backlog.
 
 | Etapa | Período | Histórias |
 |---|---|---|
-| Sprint 1 | 15/10 a 27/10 | US04, US06, US03, US01, US02 |
-| Sprint 2 | 05/11 a 17/11 | US07, US08, US05, US10, US09 |
-| Semana de Melhorias | 18/11 a 24/11 | US18, US19, US14, US20, US21, US11, US16, US12, US13, US17, US15 |
+| [Sprint 1](Sprint-1) | 15/10 a 27/10 | US04, US06, US03, US01, US02 |
+| [Sprint 2](Sprint-2) | 05/11 a 17/11 | US07, US08, US05, US10, US09 |
+| [Semana de Melhorias](Semana-de-Melhorias) | 18/11 a 24/11 | US18, US19, US14, US20, US21, US11, US16, US12, US13, US17, US15 |
 
 # Sprint 2
 
@@ -25,7 +25,7 @@ O período tem **duas sprints e uma semana de melhorias**. As histórias do [Pro
 
 ### Meta da sprint
 
-Ao fim da sprint, **o vendedor acompanha e desliga a própria presença, cadastra os itens que vende, e o estudante vê o perfil do vendedor e o chama no WhatsApp**. A sprint também cumpre as ações da retrospectiva da Sprint 1: a branch `dev` e a conferência do fluxo completo no app publicado.
+Ao fim da sprint, **o vendedor acompanha e desliga a própria presença, cadastra os itens que vende, e o consumidor vê o perfil do vendedor e o chama no WhatsApp**. A sprint também cumpre as ações da retrospectiva da Sprint 1: a branch `dev` e a conferência do fluxo completo no app publicado.
 
 ### Equipe
 
@@ -53,7 +53,7 @@ Rodízio de revisão: João revisa Antonio, Duda revisa João, Antonio revisa Du
 
 ### O que foi planejado?
 
-As cinco histórias da tabela acima, em ordem de prioridade, somando 39 pontos: o estudante chama o vendedor no WhatsApp (US07); o vendedor cadastra os itens que vende (US08), acompanha e desliga a própria presença (US05) e marca item como esgotado (US09); e o estudante vê o perfil do vendedor (US10). A sprint também cumpre as ações da retrospectiva da Sprint 1, com as tarefas de base [#120](https://github.com/ES2-UFPI/UniVendas/issues/120) (branch `dev`) e [#121](https://github.com/ES2-UFPI/UniVendas/issues/121) (conferência do fluxo no app publicado).
+As cinco histórias da tabela acima, em ordem de prioridade, somando 39 pontos: o consumidor chama o vendedor no WhatsApp (US07); o vendedor cadastra os itens que vende (US08), acompanha e desliga a própria presença (US05) e marca item como esgotado (US09); e o consumidor vê o perfil do vendedor (US10). A sprint também cumpre as ações da retrospectiva da Sprint 1, com as tarefas de base [#120](https://github.com/ES2-UFPI/UniVendas/issues/120) (branch `dev`) e [#121](https://github.com/ES2-UFPI/UniVendas/issues/121) (conferência do fluxo no app publicado).
 
 ### O que foi implementado?
 
@@ -61,10 +61,10 @@ As cinco histórias foram concluídas e publicadas na release [v0.2.0](https://g
 
 | História | Entregue | O que a pessoa consegue fazer |
 |---|---|---|
-| US07 [#12](https://github.com/ES2-UFPI/UniVendas/issues/12) | sim | O estudante toca no marcador e chama o vendedor pelo botão "WhatsApp" (com mensagem pronta) ou "Ligar". |
+| US07 [#12](https://github.com/ES2-UFPI/UniVendas/issues/12) | sim | O consumidor toca no marcador e chama o vendedor pelo botão "WhatsApp" (com mensagem pronta) ou "Ligar". |
 | US08 [#14](https://github.com/ES2-UFPI/UniVendas/issues/14) | sim | O vendedor abre "Meus itens" e cria, edita e remove itens com nome, preço, categoria e foto comprimida no celular. |
 | US05 [#10](https://github.com/ES2-UFPI/UniVendas/issues/10) | sim | O vendedor liga a presença (com ponto fixo no mapa, se quiser), o app acompanha o GPS e envia sinal a cada 2 minutos ou 25 m, e ele pode desligar. Ao reabrir o app no campus a presença volta sozinha, e quem fica 30 minutos sem sinal sai do mapa. |
-| US10 [#16](https://github.com/ES2-UFPI/UniVendas/issues/16) | sim | O estudante abre o perfil pelo link "Ver perfil" do balão e vê foto, nome, descrição, contatos, itens com preço e "No campus agora" ou "Fora do campus agora". |
+| US10 [#16](https://github.com/ES2-UFPI/UniVendas/issues/16) | sim | O consumidor abre o perfil pelo link "Ver perfil" do balão e vê foto, nome, descrição, contatos, itens com preço e "No campus agora" ou "Fora do campus agora". |
 | US09 [#15](https://github.com/ES2-UFPI/UniVendas/issues/15) | sim | Com um toque, o vendedor marca o item como esgotado ou disponível. No perfil, o esgotado aparece riscado e com a marca "Esgotado". |
 
 Burndown (pontos restantes): 39 em 05/11, 27 em 10/11, 18 em 12/11, 11 em 16/11 e 0 em 17/11.
