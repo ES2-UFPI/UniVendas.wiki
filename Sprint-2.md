@@ -6,7 +6,7 @@ O período tem **duas sprints e uma semana de melhorias**. As histórias do [Pro
 |---|---|---|
 | Sprint 1 | 15/10 a 27/10 | US04, US06, US03, US01, US02 |
 | Sprint 2 | 05/11 a 17/11 | US07, US08, US05, US10, US09 |
-| [Semana de Melhorias](Semana-de-Melhorias) | 18/11 a 24/11 | US18, US19, US14, US20, US21, US11, US16, US12, US13, US17, US15 |
+| Semana de Melhorias | 18/11 a 24/11 | US18, US19, US14, US20, US21, US11, US16, US12, US13, US17, US15 |
 
 # Sprint 2
 
