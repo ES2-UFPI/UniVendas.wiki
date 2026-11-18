@@ -1,13 +1,12 @@
 # Visão geral
 
-O período tem **duas sprints**. As histórias do [Product Backlog](Product-Backlog) seguem a ordem de prioridade, com as funções centrais primeiro. A Sprint 1 já coloca o vendedor no mapa e o estudante consegue vê-lo. A Sprint 2 completa o contato pelo WhatsApp, a posição em tempo real e os itens à venda.
+O período tem **duas sprints e uma semana de melhorias**. As histórias do [Product Backlog](Product-Backlog) seguem a ordem de prioridade, com as funções centrais primeiro. A Sprint 1 já coloca o vendedor no mapa e o consumidor consegue vê-lo. A Sprint 2 completa o contato pelo WhatsApp, a posição em tempo real e os itens à venda. A Semana de Melhorias atende ao feedback do Product Owner (chat, ocultar números e consumidor em vez de estudante) e termina o backlog.
 
-| Sprint | Período | Histórias |
+| Etapa | Período | Histórias |
 |---|---|---|
-| 1 | 15/10 a 27/10 | US04, US06, US03, US01, US02 |
-| 2 | 05/11 a 17/11 | US07, US08, US05, US10, US09 |
-
-As histórias US11 a US17 ficam para depois do período.
+| [Sprint 1](Sprint-1) | 15/10 a 27/10 | US04, US06, US03, US01, US02 |
+| [Sprint 2](Sprint-2) | 05/11 a 17/11 | US07, US08, US05, US10, US09 |
+| [Semana de Melhorias](Semana-de-Melhorias) | 18/11 a 24/11 | US18, US19, US14, US20, US21, US11, US16, US12, US13, US17, US15 |
 
 # Sprint 1
 
