@@ -86,6 +86,7 @@ flowchart LR
 | Fácil de acessar no campus | RNF usabilidade | Sem loja de apps: acesso por link ou QR code, sem instalar APK |
 | Custo zero no MVP | Restrição do projeto | Planos gratuitos do Supabase, Netlify e OpenStreetMap |
 | Mapa do campus com pontos dos vendedores | RF | `react-leaflet` + tiles OSM + latitude e longitude guardadas no PostgreSQL |
-| Contato direto sem chat interno | RF / escopo | Links `wa.me`/`tel:` abertos no próprio aparelho |
+| Contato pelo chat do app ou direto | RF / escopo | Chat com Supabase Realtime e RLS só para os dois participantes; links `wa.me`/`tel:` abertos no próprio aparelho |
+| Vendedor escolhe quais números mostrar | RNF privacidade | Contato oculto bloqueado por RLS: o servidor só o entrega ao dono (RN24) |
 | Escalar para outras universidades | RNF escalabilidade | Backend gerenciado escala sem mudar a arquitetura; o perímetro do campus é um dado configurável |
 
