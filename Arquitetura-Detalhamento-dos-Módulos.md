@@ -33,7 +33,7 @@ vite.config.ts             # inclui a configuração do vite-plugin-pwa (manifes
 
 ### 2.1 Modelo de dados (compartilhado pelos módulos)
 
-As tabelas do MVP são `perfis`, `vendedores`, `contatos`, `categorias`, `itens_catalogo` e `presenca`. As demais são do incremento 2. As regras citadas (RN) estão em [Regras de Negócio](Regras-de-Negócio).
+As tabelas do MVP são `perfis`, `vendedores`, `contatos`, `categorias`, `itens_catalogo`, `presenca`, `conversas` e `mensagens`. As demais são do incremento 2. As regras citadas (RN) estão em [Regras de Negócio](Regras-de-Negócio).
 
 ```mermaid
 erDiagram
@@ -41,6 +41,10 @@ erDiagram
     VENDEDORES ||--o{ ITENS_CATALOGO : oferece
     VENDEDORES ||--|{ CONTATOS : possui
     VENDEDORES ||--o| PRESENCA : "está ativo (ambulante)"
+    PERFIS ||--o{ CONVERSAS : "abre (consumidor)"
+    VENDEDORES ||--o{ CONVERSAS : recebe
+    CONVERSAS ||--o{ MENSAGENS : contém
+    PERFIS ||--o{ MENSAGENS : escreve
     CATEGORIAS ||--o{ ITENS_CATALOGO : classifica
     CATEGORIAS |o--o{ CATEGORIAS : "subcategoria de"
     VENDEDORES ||--o{ HORARIOS_FUNCIONAMENTO : "quiosque tem"
@@ -89,6 +93,20 @@ erDiagram
         uuid vendedor_id FK
         text canal "whatsapp, telefone, instagram"
         text valor "55 + DDD + número"
+        bool visivel "padrão true; oculto só o dono lê (RN24)"
+    }
+    CONVERSAS {
+        uuid id PK
+        uuid consumidor_id FK "perfil que abriu"
+        uuid vendedor_id FK
+        timestamptz criada_em
+    }
+    MENSAGENS {
+        uuid id PK
+        uuid conversa_id FK
+        uuid autor_id FK
+        text texto "até 1000 caracteres"
+        timestamptz enviada_em
     }
     PRESENCA {
         uuid vendedor_id PK, FK
@@ -134,7 +152,7 @@ erDiagram
 
 Decisões do modelo:
 
-- **Papéis derivados (RN02, RN03):** não há coluna "papel". Todo usuário é comprador; é vendedor quem tem um registro em `vendedores`; moderador é a marcação `eh_moderador`. Assim, a informação fica num lugar só e não pode ficar inconsistente.
+- **Papéis derivados (RN02, RN03):** não há coluna "papel". Todo usuário é consumidor; é vendedor quem tem um registro em `vendedores`; moderador é a marcação `eh_moderador`. Assim, a informação fica num lugar só e não pode ficar inconsistente.
 - **Presença como registro temporário (RN16, RN17):** um vendedor está ativo enquanto existe uma linha em `presenca` com `ultimo_sinal_em` nos últimos 30 minutos. Desligar é apagar a linha, o que também apaga a posição.
 - **Posição em latitude e longitude:** colunas numéricas comuns, sem PostGIS. O MVP só precisa desenhar pontos e verificar se um ponto está no campus, o que não exige uma extensão geográfica.
 - **Restrições que o diagrama não mostra** e que estão nas migrações: `unique (vendedor_id, canal)` em `CONTATOS`, `unique (autor_id, vendedor_id)` em `AVALIACOES`, `check (preco >= 0)`, `check (nota between 1 and 5)` e `on delete cascade` a partir de `PERFIS` (RN05).
@@ -201,7 +219,7 @@ classDiagram
 
 ### 2.3 Módulo Autenticação e Perfis
 
-**Funcionalidades:** cadastro com e-mail e senha; login e logout; sessão mantida ao reabrir o app; recuperação de senha; **conta única**: todo usuário entra como comprador e pode criar um perfil de vendedor sem criar outra conta.
+**Funcionalidades:** cadastro com e-mail e senha; login e logout; sessão mantida ao reabrir o app; recuperação de senha; **conta única**: todo usuário entra como consumidor e pode criar um perfil de vendedor sem criar outra conta.
 
 **Regras de negócio:** qualquer e-mail válido pode se cadastrar e, no MVP, não há confirmação por e-mail (RN01). Só usuários logados acessam os dados do app, o que é garantido pelas políticas RLS (RN04). O registro em `perfis` é criado por um trigger no banco no momento do cadastro, para que nenhum usuário fique sem perfil.
 
@@ -214,7 +232,7 @@ flowchart TD
     E --> F{E-mail já cadastrado?}
     F -- Sim --> G[Mostra: este e-mail já tem conta] --> B
     F -- Não --> H[Trigger cria o registro em PERFIS]
-    H --> I([Entra no app como comprador])
+    H --> I([Entra no app como consumidor])
     I --> J{Quer vender?}
     J -- Sim --> K[Fluxo Criar perfil de vendedor<br/>módulo Vendedores] --> L([Perfil de vendedor criado])
     J -- Não --> M([Continua só comprando])
@@ -441,7 +459,7 @@ sequenceDiagram
     participant SB as Supabase (função registrar_presenca)
     participant RT as Supabase Realtime
     participant MVM as useMapaViewModel (app do João)
-    actor Joao as João (estudante)
+    actor Joao as João (consumidor)
 
     Maria->>UI: liga "Estou no campus"
     UI->>VM: ligar()
@@ -592,7 +610,7 @@ sequenceDiagram
 
 ### 2.8 Módulo Contato
 
-**Funcionalidades:** abrir o canal escolhido pelo vendedor já com mensagem pronta ("Oi! Vi seu anúncio no UniVendas…", RN20). O `ContatoService` abre o link gerado com `window.open` (WhatsApp) ou `window.location.href` (`tel:`). No MVP, os canais são WhatsApp e telefone; Instagram entra no incremento 2.
+**Funcionalidades:** abrir o canal escolhido pelo vendedor, entre os contatos que ele deixou visíveis (RN24), já com mensagem pronta ("Oi! Vi seu anúncio no UniVendas…", RN20). O `ContatoService` abre o link gerado com `window.open` (WhatsApp) ou `window.location.href` (`tel:`). No MVP, os canais são WhatsApp e telefone; Instagram entra no incremento 2.
 
 **Padrão de projeto: Strategy.** Cada canal sabe montar o próprio link. Adicionar Telegram, por exemplo, é só criar uma nova classe e registrá-la no `ContatoService`.
 
@@ -633,6 +651,46 @@ classDiagram
 
 ---
 
+### 2.8.1 Módulo Chat
+
+**Funcionalidades:** o consumidor abre uma conversa com o vendedor pelo balão do marcador ou pelo perfil; os dois trocam mensagens de texto que chegam na hora; a tela "Conversas" lista as conversas do usuário, com a última mensagem. Regras RN22 e RN23 em [Regras de Negócio](Regras-de-Negócio).
+
+**Dados:** `conversas` (`id`, `consumidor_id`, `vendedor_id`, `criada_em`, com `unique (consumidor_id, vendedor_id)`) e `mensagens` (`id`, `conversa_id`, `autor_id`, `texto` com até 1000 caracteres, `enviada_em`). A RLS só deixa ler e escrever quem participa da conversa.
+
+**Padrões de projeto:** Repository (`ChatRepository`, com o `SupabaseChatRepository`), Observer (a tela da conversa se inscreve em `observarMensagens`, como o mapa faz com a presença) e MVVM (`useConversaViewModel`, `useConversasViewModel`).
+
+```mermaid
+classDiagram
+    class Conversa {
+        +id: string
+        +consumidorId: string
+        +vendedorId: string
+        +ultimaMensagem?: Mensagem
+    }
+    class Mensagem {
+        +id: string
+        +conversaId: string
+        +autorId: string
+        +texto: string
+        +enviadaEm: Date
+    }
+    class ChatRepository {
+        <<interface>>
+        +abrirConversa(vendedorId: string) Conversa
+        +listarConversas() Conversa[]
+        +listarMensagens(conversaId: string) Mensagem[]
+        +enviar(conversaId: string, texto: string) void
+        +observarMensagens(conversaId: string, aoReceber) cancelar
+    }
+    class SupabaseChatRepository
+    ChatRepository <|.. SupabaseChatRepository
+    ChatRepository ..> Conversa
+    ChatRepository ..> Mensagem
+    Conversa --> Mensagem
+```
+
+---
+
 ### 2.9 Módulos do Incremento 2 (visão resumida)
 
 - **Quiosque:** perfil com ponto fixo e horários de funcionamento; aparece no mapa só quando está aberto.
@@ -644,7 +702,7 @@ classDiagram
 | Padrão | Tipo | Onde | Por quê |
 |---|---|---|---|
 | **Singleton** | Criacional (GoF) | `SupabaseService` (Core) | Um único cliente, sessão e conexão WebSocket no app |
-| **Observer** | Comportamental (GoF) | `PresencaRepository` → `useMapaViewModel` → `MapaPage` | Atualização do mapa em tempo real, sem polling |
+| **Observer** | Comportamental (GoF) | `PresencaRepository` → `useMapaViewModel` → `MapaPage`; `ChatRepository` → `useConversaViewModel` | Atualização do mapa em tempo real, sem polling |
 | **Strategy** | Comportamental (GoF) | `CanalContato` (Contato) e `EstrategiaMarcador` (Mapa) | Variações por canal e por tipo sem `if/else` espalhado |
 | **Simple Factory** | Criacional (não GoF) | `VendedorFactory` (Vendedores) | Criar a subclasse certa a partir da coluna `tipo` |
 | **Repository** | Arquitetural | Todos os módulos | Isolar o domínio do Supabase e facilitar testes |
