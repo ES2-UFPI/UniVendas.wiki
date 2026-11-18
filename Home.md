@@ -1,4 +1,4 @@
-> **Univendas** conecta vendedores do campus (ambulantes, quiosques e prestadores de serviço) a estudantes que querem comprar ou contratar. O app é só uma **camada de conexão**: não há pagamento, delivery, comissão nem chat interno — a negociação acontece por WhatsApp/telefone, fora do app.
+> **Univendas** conecta vendedores do campus (ambulantes, quiosques e prestadores de serviço) a consumidores da comunidade do campus (estudantes, professores, funcionários e visitantes) que querem comprar ou contratar. O app é só uma **camada de conexão**: não há pagamento, delivery nem comissão. A conversa acontece pelo chat do app ou por WhatsApp e telefone, e o vendedor escolhe quais números mostrar.
 
 ## Equipe
 
@@ -23,11 +23,12 @@
 |---|---|
 | [Product Backlog](Product-Backlog) | Itens do produto em ordem de prioridade, com critérios de aceitação e estimativas |
 | [Sprint 1](Sprint-1) | Planejamento, Sprint Review, release v0.1.0 e avaliação da equipe da Sprint 1 (15/10 a 27/10/2026) |
-| [Sprint 2](Sprint-2) | Planejamento, Sprint Review, retrospectiva e avaliação da equipe da Sprint 2 (a definir) |
+| [Sprint 2](Sprint-2) | Planejamento, Sprint Review, retrospectiva e avaliação da equipe da Sprint 2 (05/11 a 17/11/2026) |
+| [Semana de Melhorias](Semana-de-Melhorias) | Feedback do Product Owner, planejamento e revisão da semana de ajustes finais (18/11 a 24/11/2026) |
 
 ## Resumo da arquitetura
 
 - **Arquitetura:** camadas no cliente (Apresentação/MVVM → Domínio ← Dados), organizadas por módulo de funcionalidade, sobre um backend gerenciado (Supabase). A adaptação principal é que **as regras de servidor ficam no próprio banco** (RLS, triggers, pg_cron), em vez de numa API própria.
-- **Módulos do MVP:** Core, Autenticação, Vendedores (ambulante), Presença em Tempo Real, Mapa, Busca e Contato. **Incremento 2:** quiosque, prestador, Fórum e Moderação.
+- **Módulos do MVP:** Core, Autenticação, Vendedores (ambulante), Presença em Tempo Real, Mapa, Busca, Contato e Chat. **Incremento 2:** quiosque, prestador, Fórum e Moderação.
 - **Padrões de projeto:** Singleton, Observer e Strategy (GoF), além de Simple Factory, Repository e MVVM.
 - **Stack:** React + TypeScript (Vite) como PWA · hooks (MVVM) + Zustand · Supabase (PostgreSQL + Realtime + Auth + Storage) · Tailwind CSS · Leaflet/react-leaflet + OpenStreetMap · Netlify · GitHub Actions.
