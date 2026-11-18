@@ -72,7 +72,7 @@ Burndown (pontos restantes): 39 em 05/11, 27 em 10/11, 18 em 12/11, 11 em 16/11 
 
 ### Feedback do Product Owner
 
-(Preencher depois da apresentação de 17/11.)
+O professor cobrou funcionalidades que a equipe tinha dito que adicionaria e que não entraram nas entregas. O principal ponto foi o **chat dentro do app** para o estudante falar com o vendedor, que ele já tinha sugerido na [Sprint Review da Sprint 1](Sprint-1#feedback-do-product-owner) e que ainda não está no Product Backlog.
 
 ### Sprint Retrospective
 
@@ -86,19 +86,14 @@ Burndown (pontos restantes): 39 em 05/11, 27 em 10/11, 18 em 12/11, 11 em 16/11 
 
 #### Problemas
 
-1. **Trabalho concentrado no fim de novo.** Em 12/11 ainda faltavam 18 pontos; 11 pontos entraram entre a noite de 16/11 e a madrugada de 17/11, véspera da entrega.
-2. **Conflitos entre PRs paralelos.** "Meus itens" (#134, #135) e o perfil do vendedor (#137, #138) mexeram no mesmo repositório de vendedores e nas mesmas rotas, e os dois PRs do perfil precisaram resolver conflito antes do merge.
-3. **PRs empilhados.** #135 dependia do #134, #138 do #137, #140 do #139 e #144 do #143, o que obrigou a mergear em ordem e atrasou revisões.
-4. **Pontos fora do quadro no início.** As tarefas da Sprint 2 ficaram sem Estimate no quadro até 10/11, então o burndown dos primeiros dias não refletia o planejamento.
-5. **Ferramenta de IA como coautora.** Dois commits chegaram à `dev` com IA como coautora. A `dev` foi corrigida, e o CI passou a barrar isso ([#126](https://github.com/ES2-UFPI/UniVendas/pull/126)).
-6. **Teste do app só em preview local.** Como o Netlify só publica a `main`, a conferência do fluxo (#121) foi feita com o build local da `dev`, e parte dela só pode ser repetida no app publicado depois da release.
+1. **Conflitos entre PRs paralelos.** "Meus itens" (#134, #135) e o perfil do vendedor (#137, #138) mexeram no mesmo repositório de vendedores e nas mesmas rotas, e os dois PRs do perfil precisaram resolver conflito antes do merge.
+2. **PRs empilhados.** #135 dependia do #134, #138 do #137, #140 do #139 e #144 do #143, o que obrigou a mergear em ordem e atrasou revisões.
+3. **Teste do app só em preview local.** Como o Netlify só publica a `main`, a conferência do fluxo (#121) foi feita com o build local da `dev`, e parte dela só pode ser repetida no app publicado depois da release.
 
 #### Ações para a próxima sprint
 
-1. Dividir a sprint em duas metades com uma meta parcial de pontos; quem passar da metade sem PR aberto avisa na reunião diária.
-2. Antes de começar tarefas que mexem nos mesmos arquivos (repositórios e rotas), combinar na reunião diária quem entra primeiro.
-3. Preencher o Estimate no quadro no próprio Sprint Planning.
-4. Ligar os Deploy Previews do Netlify só para PRs de release, para conferir o app publicado antes do merge na `main`.
+1. Antes de começar tarefas que mexem nos mesmos arquivos (repositórios e rotas), combinar na reunião diária quem entra primeiro.
+2. Ligar os Deploy Previews do Netlify só para PRs de release, para conferir o app publicado antes do merge na `main`.
 
 ### Avaliação da equipe
 
@@ -107,7 +102,7 @@ A pontuação normaliza a nota de cada integrante: a equipe tem 3 pontos para di
 | Integrante | Atividades desenvolvidas na Sprint 2 | Pontuação |
 |---|---|---:|
 | [Maria Eduarda](https://github.com/DudaGomes) | Responsável pela US08 (itens à venda, 13 pts): tabelas `categorias` e `itens` com RLS (#103), domínio `Item` e `SupabaseItemRepository` (#104), validações no `useItensViewModel` (#105), tela "Meus itens" com lista e remover (#106) e formulário de criar e editar com foto comprimida (#107), mais o novo visual do login (#129), em 6 PRs ([#123](https://github.com/ES2-UFPI/UniVendas/pull/123), [#124](https://github.com/ES2-UFPI/UniVendas/pull/124), [#128](https://github.com/ES2-UFPI/UniVendas/pull/128), [#131](https://github.com/ES2-UFPI/UniVendas/pull/131), [#134](https://github.com/ES2-UFPI/UniVendas/pull/134), [#135](https://github.com/ES2-UFPI/UniVendas/pull/135)). Revisou os PRs [#125](https://github.com/ES2-UFPI/UniVendas/pull/125), [#130](https://github.com/ES2-UFPI/UniVendas/pull/130) e [#133](https://github.com/ES2-UFPI/UniVendas/pull/133) do João. Ficou indisponível no fim da sprint, e as tarefas #118 e #119 da US09, planejadas para ela, foram assumidas pelo João. 13 pontos de tarefas. | 1,0 |
-| [Antonio Inácio](https://github.com/antonioinaciodev) | Responsável pela US07 (3 pts), pela US10 (6 pts) e por parte da US05: links de contato (#101) e botões no balão (#102), `pg_cron` dos 30 minutos (#109), ponto fixo no mapa (#112), `buscarPerfil` (#115), tela do perfil (#116) e link "Ver perfil" (#117), além da branch `dev` com o CI e o Netlify (#120) e da regra de coautoria no CI, em 9 PRs ([#122](https://github.com/ES2-UFPI/UniVendas/pull/122), [#126](https://github.com/ES2-UFPI/UniVendas/pull/126), [#127](https://github.com/ES2-UFPI/UniVendas/pull/127), [#132](https://github.com/ES2-UFPI/UniVendas/pull/132), [#136](https://github.com/ES2-UFPI/UniVendas/pull/136), [#137](https://github.com/ES2-UFPI/UniVendas/pull/137), [#138](https://github.com/ES2-UFPI/UniVendas/pull/138), [#143](https://github.com/ES2-UFPI/UniVendas/pull/143), [#144](https://github.com/ES2-UFPI/UniVendas/pull/144)). Revisou os 6 PRs da Duda e os 4 mais recentes do João ([#139](https://github.com/ES2-UFPI/UniVendas/pull/139) a [#142](https://github.com/ES2-UFPI/UniVendas/pull/142)). 14 pontos de tarefas. | 1,0 |
+| [Antonio Inácio](https://github.com/antonioinaciodev) | Responsável pela US07 (3 pts), pela US10 (6 pts) e por parte da US05: links de contato (#101) e botões no balão (#102), `pg_cron` dos 30 minutos (#109), ponto fixo no mapa (#112), `buscarPerfil` (#115), tela do perfil (#116) e link "Ver perfil" (#117), além da branch `dev` com o CI e o Netlify (#120), em 8 PRs ([#122](https://github.com/ES2-UFPI/UniVendas/pull/122), [#127](https://github.com/ES2-UFPI/UniVendas/pull/127), [#132](https://github.com/ES2-UFPI/UniVendas/pull/132), [#136](https://github.com/ES2-UFPI/UniVendas/pull/136), [#137](https://github.com/ES2-UFPI/UniVendas/pull/137), [#138](https://github.com/ES2-UFPI/UniVendas/pull/138), [#143](https://github.com/ES2-UFPI/UniVendas/pull/143), [#144](https://github.com/ES2-UFPI/UniVendas/pull/144)). Revisou os 6 PRs da Duda e os 4 mais recentes do João ([#139](https://github.com/ES2-UFPI/UniVendas/pull/139) a [#142](https://github.com/ES2-UFPI/UniVendas/pull/142)). 14 pontos de tarefas. | 1,0 |
 | [João Marcelo](https://github.com/joaozin3661) | Líder da sprint: planejamento, quadro, burndown, reuniões diárias, wiki e release v0.2.0. Responsável pela maior parte da US05 e por duas tarefas da US09: `desligar_presenca` (#108), `desligar` e `enviarSinal` no repositório (#110), acompanhar o GPS com sinal a cada 2 minutos ou 25 m (#111, regra no domínio com testes escritos primeiro), religar sozinho e avisar (#113) e botão "Desligar" no painel (#114), além de alternar disponível e esgotado (#118) e mostrar o item esgotado no perfil (#119), em 7 PRs ([#125](https://github.com/ES2-UFPI/UniVendas/pull/125), [#130](https://github.com/ES2-UFPI/UniVendas/pull/130), [#133](https://github.com/ES2-UFPI/UniVendas/pull/133), [#139](https://github.com/ES2-UFPI/UniVendas/pull/139), [#140](https://github.com/ES2-UFPI/UniVendas/pull/140), [#141](https://github.com/ES2-UFPI/UniVendas/pull/141), [#142](https://github.com/ES2-UFPI/UniVendas/pull/142)). Revisou os 9 PRs do Antonio. 12 pontos de tarefas. | 1,0 |
 | **Total** | | **3,0** |
 
