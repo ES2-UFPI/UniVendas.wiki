@@ -9,5 +9,6 @@
 - [[Product Backlog|Product Backlog]]
 - [[Sprint 1|Sprint 1]]
 - [[Sprint 2|Sprint 2]]
+- [[Semana de Melhorias|Semana de Melhorias]]
 - [[Definition of Done|Definition of Done]]
 - [[Tutoriais|Tutoriais]]
