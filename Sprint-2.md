@@ -72,7 +72,13 @@ Burndown (pontos restantes): 39 em 05/11, 27 em 10/11, 18 em 12/11, 11 em 16/11 
 
 ### Feedback do Product Owner
 
-O professor cobrou funcionalidades que a equipe tinha dito que adicionaria e que não entraram nas entregas. O principal ponto foi o **chat dentro do app** para o estudante falar com o vendedor, que ele já tinha sugerido na [Sprint Review da Sprint 1](Sprint-1#feedback-do-product-owner) e que ainda não está no Product Backlog.
+O professor cobrou duas sugestões da [Sprint Review da Sprint 1](Sprint-1#feedback-do-product-owner) que a equipe não colocou no Product Backlog, e fez uma observação nova:
+
+- **Chat dentro do app.** O consumidor deve poder falar com o vendedor pelo próprio app.
+- **Ocultar o número.** Por privacidade, o vendedor que preferir falar só pelo chat deve poder esconder o número.
+- **Consumidor em vez de estudante.** Chamar quem compra de "estudante" deixa de fora professores, funcionários e outras pessoas da instituição. Os usuários passam a ser **consumidores** e **vendedores**.
+
+Os três pontos entraram no [Product Backlog](Product-Backlog) como US18 (chat) e US19 (ocultar números), e a troca de "estudante" por "consumidor" foi feita nas histórias, nas regras e nos textos do app. Todos fazem parte da [Semana de Melhorias](Semana-de-Melhorias) (18/11 a 24/11).
 
 ### Sprint Retrospective
 
