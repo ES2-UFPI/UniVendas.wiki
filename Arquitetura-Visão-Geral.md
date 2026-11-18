@@ -77,12 +77,13 @@ flowchart TB
 | Módulo | Responsabilidade | Onda / MVP |
 |---|---|---|
 | **Core** | Cliente Supabase único, navegação, sessão do usuário, layout, tratamento de erros, serviço de localização, configuração do PWA (manifest + service worker). | MVP |
-| **Autenticação e Perfis** | Cadastro e login com e-mail e senha; conta única: todo usuário é comprador e pode criar um perfil de vendedor; moderador no incremento 2. | MVP |
+| **Autenticação e Perfis** | Cadastro e login com e-mail e senha; conta única: todo usuário é consumidor e pode criar um perfil de vendedor; moderador no incremento 2. | MVP |
 | **Vendedores e Catálogo** | Perfil do vendedor (ambulante, quiosque, prestador) e produtos/serviços com preço, categoria e marcação de esgotado. | MVP (ambulante) · Inc. 2 (quiosque/prestador) |
 | **Presença em Tempo Real** | Toggle ativo/inativo; acompanhamento da posição do vendedor enquanto o app está aberto; checagem do perímetro do campus; propagação instantânea para todos os usuários. | MVP |
 | **Mapa do Campus** | Mostra no mapa os vendedores ativos (MVP) e os quiosques abertos (incremento 2). | MVP |
 | **Busca e Categorias** | Busca textual e filtro por categoria → subcategoria (ex.: Alimentação → Doces → Brownie). | MVP |
-| **Contato** | Abre WhatsApp ou telefone do vendedor (Instagram no incremento 2). Sem chat interno. | MVP |
+| **Contato** | Abre WhatsApp ou telefone do vendedor, só nos contatos que ele deixou visíveis (Instagram no incremento 2). | MVP |
+| **Chat** | Conversa entre um consumidor e um vendedor dentro do app, com as mensagens chegando em tempo real e a lista "Conversas". | MVP |
 | **Fórum de Serviços** | Posts de prestadores de serviço, organizados por categoria. | Incremento 2 |
 | **Confiança e Moderação** | Avaliações, denúncias e painel de moderação manual. | Incremento 2 |
 
