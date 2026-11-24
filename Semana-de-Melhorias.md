@@ -19,7 +19,7 @@ O período tem **duas sprints e uma semana de melhorias**. As histórias do [Pro
 | Duração | 7 dias |
 | Líder | [Antonio Inácio](https://github.com/antonioinaciodev) |
 | Total de pontos planejados | 51 |
-| Release | v0.3.0 (a publicar) |
+| Release | v1.0.0 (a publicar) |
 | Quadro | [GitHub Project UniVendas](https://github.com/orgs/ES2-UFPI/projects/132) |
 
 Depois das duas sprints, o período tem uma semana de melhorias e ajustes finais. Ela não é uma sprint nova: serve para atender ao feedback do Product Owner na [Sprint Review da Sprint 2](Sprint-2#feedback-do-product-owner), terminar as histórias que ficaram no [Product Backlog](Product-Backlog) e deixar o UniVendas com cara e uso de aplicativo.
@@ -60,7 +60,7 @@ Em ordem de prioridade. As três primeiras atendem ao feedback do Product Owner.
 | US17 - Excluir a conta e os dados [#23](https://github.com/ES2-UFPI/UniVendas/issues/23) | [#173](https://github.com/ES2-UFPI/UniVendas/issues/173) Criar a função no servidor que exclui a conta e os dados em cascata (2 pts)<br>[#174](https://github.com/ES2-UFPI/UniVendas/issues/174) Colocar "Excluir minha conta", com confirmação, na tela "Meu perfil" (1 pt) | 3 | [João Marcelo](https://github.com/joaozin3661) |
 | US15 - Recuperar a senha [#21](https://github.com/ES2-UFPI/UniVendas/issues/21) | [#175](https://github.com/ES2-UFPI/UniVendas/issues/175) Configurar um provedor de e-mail (SMTP) próprio no Supabase (2 pts)<br>[#176](https://github.com/ES2-UFPI/UniVendas/issues/176) Criar as telas "Esqueci a senha" e "Nova senha" (2 pts) | 4 | [João Marcelo](https://github.com/joaozin3661) |
 
-Cada atividade é uma issue do tipo Task, ligada como sub-issue da sua história e marcada com o milestone Semana de Melhorias. Também entram duas tarefas de base, sem história e sem pontos: [#177](https://github.com/ES2-UFPI/UniVendas/issues/177) **[BASE] Trocar "estudante" por "consumidor" nos textos do app e na documentação** (Antonio Inácio); [#178](https://github.com/ES2-UFPI/UniVendas/issues/178) **[BASE] Conferir o fluxo completo no app publicado antes da release v0.3.0** (Antonio Inácio).
+Cada atividade é uma issue do tipo Task, ligada como sub-issue da sua história e marcada com o milestone Semana de Melhorias. Também entram duas tarefas de base, sem história e sem pontos: [#177](https://github.com/ES2-UFPI/UniVendas/issues/177) **[BASE] Trocar "estudante" por "consumidor" nos textos do app e na documentação** (Antonio Inácio); [#178](https://github.com/ES2-UFPI/UniVendas/issues/178) **[BASE] Conferir o fluxo completo no app publicado antes da release v1.0.0** (Antonio Inácio).
 
 Pontos por integrante: Antonio 18 (US18, US19, US16), João 18 (US14, US20, US13, US17, US15) e Maria Eduarda 15 (US21, US11, US12). A US14 do João vem primeiro na fila dele, porque a US19 usa a tela "Meu perfil"; a US11 da Duda vem antes da US12, que usa a tela de busca.
 
